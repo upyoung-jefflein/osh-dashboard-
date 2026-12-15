@@ -289,11 +289,41 @@ DUTY_ATTACHMENTS = {
 }
 ATTACH_CHECK = Path("osh_attachment_check.json")
 
-# 勞工健康保護規則（115.06.26 全文修正，117.01.01 施行）之勞工健康服務人力配置；
-# 依「未施行修正一律先預覽」原則，以 effective 標示施行日，前端以預覽呈現
+# 勞工健康保護規則之勞工健康服務人力配置，現行版與已公布未施行版並列：
+#   effective：施行日（空白＝現行）；until：適用至該日（過了就不再顯示）
+#   art13_requires_no_special：第 13 條健康管理方案是否限「未具特別危害健康作業」
+# 110 年版附表取自行政院公報第 27 卷第 243 期（110.12.22），全國法規資料庫的歷史版本頁不含附表
 HEALTH_SERVICE_RULES = [{
-    "effective": "2028-01-01",
+    "version_label": "現行（110.12.22 修正）",
+    "effective": "",
+    "until": "2027-12-31",
     "law": "勞工健康保護規則",
+    "art13_requires_no_special": False,
+    "doctor_special": [[50, 99, "職業醫學科專科醫師 1 次/4 個月"], [100, None, "職業醫學科專科醫師 1 次/月"]],
+    "doctor": {
+        "1": [[300, 999, "1 次/月"], [1000, 1999, "3 次/月"], [2000, 2999, "6 次/月"], [3000, 3999, "9 次/月"],
+              [4000, 4999, "12 次/月"], [5000, 5999, "15 次/月"], [6000, None, "專任職業醫學科專科醫師一人或 18 次/月"]],
+        "2": [[300, 999, "1 次/2 個月"], [1000, 1999, "1 次/月"], [2000, 2999, "3 次/月"], [3000, 3999, "5 次/月"],
+              [4000, 4999, "7 次/月"], [5000, 5999, "9 次/月"], [6000, None, "12 次/月"]],
+        "3": [[300, 999, "1 次/3 個月"], [1000, 1999, "1 次/2 個月"], [2000, 2999, "1 次/月"], [3000, 3999, "2 次/月"],
+              [4000, 4999, "3 次/月"], [5000, 5999, "4 次/月"], [6000, None, "6 次/月"]],
+    },
+    "doctor_over6000_per1000": {"1": 3, "2": 2, "3": 1},
+    "nurse": [[1, 299, [0, 1, 0]], [300, 999, [1, 1, 2]], [1000, 2999, [2, 2, 2]], [3000, 5999, [3, 3, 4]], [6000, None, [4, 4, 4]]],
+    "small": {
+        "special_50_99": ["1 次/年", "1 次/月"],
+        "1": [[100, 199, "4 次/年", "4 次/月"], [200, 299, "6 次/年", "6 次/月"]],
+        "2": [[100, 199, "3 次/年", "3 次/月"], [200, 299, "4 次/年", "4 次/月"]],
+        "3": [[100, 199, "2 次/年", "2 次/月"], [200, 299, "3 次/年", "3 次/月"]],
+    },
+    "art13": [[50, 299, "1 次/年", "1 次/3 個月"], [300, 999, "1 次/6 個月", "1 次/2 個月"],
+              [1000, 2999, "1 次/3 個月", "1 次/1 個月"], [3000, None, "1 次/2 個月", "1 次/1 個月"]],
+}, {
+    "version_label": "修正（115.06.26 公布）",
+    "effective": "2028-01-01",
+    "until": "",
+    "law": "勞工健康保護規則",
+    "art13_requires_no_special": True,
     # 附表二：醫師（勞工人數 300 人以上，依類別）；特別危害健康作業另列
     "doctor_special": [[50, 99, "職業醫學科專科醫師 1 次/4 個月"], [100, None, "職業醫學科專科醫師 1 次/月"]],
     "doctor": {
@@ -319,6 +349,40 @@ HEALTH_SERVICE_RULES = [{
               [1000, 2999, "1 次/3 個月", "1 次/1 個月"], [3000, None, "1 次/2 個月", "1 次/1 個月"]],
 }]
 
+# 介面圖示對照表（唯一來源）：介面用「用途代號」標記 <i data-ic="代號">，代號對應 Tabler Icons 名稱；
+# 新增功能時在這裡加一筆即可。圖示字型載入失敗時，純圖示按鈕會改顯示文字（見前端 applyIcons）
+UI_ICONS = {
+    # 導覽
+    "brand": "shield-check", "nav-registry": "list-details", "nav-changes": "git-compare", "nav-lookup": "compass",
+    "nav-duty": "building-factory-2", "nav-news": "news",
+    # 一般操作
+    "search": "search", "close": "x", "settings": "settings", "plus": "plus", "trash": "trash", "check": "check",
+    "checks": "checks", "external": "external-link", "expand": "arrows-maximize", "collapse": "arrows-minimize",
+    "theme-dark": "moon", "theme-light": "sun", "info": "info-circle", "history": "history", "pin": "pin",
+    "star": "star", "star-on": "star-filled", "compare": "columns", "compare-title": "scale", "guide": "list-check",
+    "multi-select": "checkbox", "book": "book", "bell": "bell", "copy": "copy", "keyboard": "keyboard",
+    "clock": "clock", "device": "device-desktop", "exchange": "arrows-exchange", "ban": "ban",
+    # 檢視方式
+    "view-table": "table", "view-timeline": "timeline", "view-graph": "affiliate", "view-matrix": "chart-dots-3",
+    "view-penalty": "coin", "view-summary": "layout-list", "view-list": "list", "view-title": "minus",
+    # 法規狀態與標記
+    "upcoming": "calendar-event", "detected": "radar", "recent": "clock-edit", "new-law": "sparkles",
+    "pending": "calendar-off", "draft": "file-pencil", "text-match": "text-scan-2", "penalty": "alert-triangle",
+    "inspect": "zoom-check", "warning": "alert-triangle", "edit": "pencil", "added": "square-plus",
+    "deleted": "square-x", "criminal": "gavel", "industry": "building-factory", "people": "users",
+    # 動態來源
+    "src-news": "news", "src-notice": "clipboard-text", "src-event": "calendar", "src-case": "alert-triangle",
+    "empty-search": "search-off", "empty-inbox": "inbox",
+    # 狀態（搭配顏色：綠＝正常、黃＝注意、紅＝異常）
+    "status-ok": "circle-check", "status-warn": "alert-circle", "status-fail": "circle-x",
+    "duty-must": "alert-circle", "duty-cond": "help-circle", "duty-opt": "info-circle", "duty-no": "circle-minus",
+    # 情境卡片
+    "sc-confined": "barrier-block", "sc-height": "crane", "sc-chem": "flask", "sc-machine": "settings-automation",
+    "sc-system": "building", "sc-accident": "ambulance", "sc-women": "gender-female", "sc-heat": "temperature",
+    "sc-construction": "building-factory", "sc-monitor": "microscope",
+}
+
+
 # 可調整的參數放在 osh_config.json（缺少的欄位用下列預設值補上；命令列參數可再覆寫）
 CONFIG_PATH = Path("osh_config.json")
 DEFAULT_CONFIG = {
@@ -327,11 +391,14 @@ DEFAULT_CONFIG = {
     "detect_days_default": 14,
     "email_max_changed_laws": 12,              # 通知信最多詳列幾部異動法規
     "email_max_articles_per_law": 8,           # 每部法規最多列幾條條文差異
+    # 資料來源監控：超過幾天沒成功就亮紅燈（依來源種類）；連續失敗但仍在天數內為黃燈
+    "health_stale_days": {"news": 3, "drafts": 7, "law_xml": 4, "attachments": 8},
 }
 
 
 def load_config(path: Path = CONFIG_PATH) -> dict:
     cfg = dict(DEFAULT_CONFIG)
+    cfg.update({k: json.loads(json.dumps(v)) for k, v in globals().get("_CODE_DEFAULTS", {}).items()})
     if path.exists():
         try:
             cfg.update(json.loads(path.read_text(encoding="utf-8")))
@@ -531,19 +598,19 @@ CHECKLISTS = {
 # 情境快速查詢
 QUICK_SCENARIOS = [
     {
-        "icon": "🚧",
+        "icon": "sc-confined",
         "name": "局限空間作業",
         "desc": "非常規作業、通風不良、有缺氧或有害氣體風險之受限空間（如隧道、桶槽、溝渠、坑道）",
         "laws": ["職業安全衛生設施規則", "缺氧症預防規則", "危害性化學品標示及通識規則", "勞工作業場所容許暴露標準"],
     },
     {
-        "icon": "🏗️",
+        "icon": "sc-height",
         "name": "高架作業",
         "desc": "離地面或樓板 2 公尺以上之高處從事作業，含施工架、鷹架、外牆等場合",
         "laws": ["高架作業勞工保護措施標準", "職業安全衛生設施規則", "營造安全衛生設施標準"],
     },
     {
-        "icon": "⚗️",
+        "icon": "sc-chem",
         "name": "危害性化學品管理",
         "desc": "化學品盤點、SDS 查核、GHS 標示製作、作業環境監測規劃",
         "laws": [
@@ -555,7 +622,7 @@ QUICK_SCENARIOS = [
         ],
     },
     {
-        "icon": "⚙️",
+        "icon": "sc-machine",
         "name": "危險性機械設備",
         "desc": "起重機、鍋爐、壓力容器、高壓氣體等需定期檢查或領用許可之設備",
         "laws": [
@@ -566,7 +633,7 @@ QUICK_SCENARIOS = [
         ],
     },
     {
-        "icon": "🏢",
+        "icon": "sc-system",
         "name": "職安衛管理系統建置",
         "desc": "首次導入管理制度、釐清人員配置義務、規劃教育訓練計畫",
         "laws": [
@@ -577,7 +644,7 @@ QUICK_SCENARIOS = [
         ],
     },
     {
-        "icon": "🚑",
+        "icon": "sc-accident",
         "name": "職業災害發生後處理",
         "desc": "重大職災 24 小時通報、調查報告、勞工職能復健補助申請",
         "laws": [
@@ -587,7 +654,7 @@ QUICK_SCENARIOS = [
         ],
     },
     {
-        "icon": "👩‍⚕️",
+        "icon": "sc-women",
         "name": "女性及特殊族群保護",
         "desc": "妊娠、分娩後勞工及未成年勞工之工作限制與健康保護措施",
         "laws": [
@@ -597,7 +664,7 @@ QUICK_SCENARIOS = [
         ],
     },
     {
-        "icon": "🌡️",
+        "icon": "sc-heat",
         "name": "高溫熱危害作業",
         "desc": "戶外施工、鑄造、廚房等高溫環境，含熱中暑預防、作息時間規定",
         "laws": [
@@ -607,7 +674,7 @@ QUICK_SCENARIOS = [
         ],
     },
     {
-        "icon": "🏭",
+        "icon": "sc-construction",
         "name": "營造工程安全管理",
         "desc": "建築工地、土木工程之施工安全計畫、危害評估及整體統合管理",
         "laws": [
@@ -618,7 +685,7 @@ QUICK_SCENARIOS = [
         ],
     },
     {
-        "icon": "🔬",
+        "icon": "sc-monitor",
         "name": "作業環境監測",
         "desc": "定期監測義務、委託認可測定機構、結果記錄與改善",
         "laws": [
@@ -1769,47 +1836,87 @@ DRAFT_KEYWORDS = [
     "職場霸凌", "危害性化學品", "營造安全衛生", "作業環境監測", "工程安全", "缺氧症", "特定化學物質",
     "勞工安全衛生", "高壓氣體勞工", "鍋爐及壓力容器", "起重升降機具", "勞動部職業安全衛生署",
 ]
-_JOIN_SEARCH = "https://join.gov.tw/policies/search?keyword={kw}&page={page}"
-_JOIN_DETAIL = "https://join.gov.tw/policies/detail/{uid}"
+# 公共政策網路參與平臺（2026 年改版：舊 GET /policies/search 已失效，改為 POST JSON 查詢）
+DRAFT_SOURCE = {
+    "endpoint": "https://join.gov.tw/policies/v2/data/list",
+    "detail_url": "https://join.gov.tw/policies/detail/{uid}",
+    "search_types": ["nonfinish", "history"],   # 進行中、已結束
+    "page_size": 50,
+    "max_pages": 4,
+    "notify_recent_days": 14,   # 補抓到的舊草案：預告期已過且公告超過此天數者只入庫、不寄通知
+}
+
+# ── 規則類參數改由設定檔調整：上方常數是程式預設值，osh_config.json 有同名欄位時以設定檔為準
+CONFIG_RULES = {   # 設定檔欄位 → 程式常數
+    "osh_keywords": "OSH_KEYWORDS",
+    "exclude_status_keywords": "EXCLUDE_STATUS_KEYWORDS",
+    "osh_core_law_categories": "OSH_CORE_LAW_CATEGORIES",
+    "osh_edge_law_categories": "OSH_EDGE_LAW_CATEGORIES",
+    "categories": "CATEGORIES",
+    "category_rules": "CATEGORY_RULES",
+    "case_hazards": "CASE_HAZARDS",
+    "news_sources": "SOURCES",
+    "news_archive_days": "NEWS_ARCHIVE_DAYS",
+    "new_law_notify_days": "NEW_LAW_NOTIFY_DAYS",
+    "law_xml_urls": "LAW_XML_URLS",
+    "draft_keywords": "DRAFT_KEYWORDS",
+    "draft_source": "DRAFT_SOURCE",
+}
+_CODE_DEFAULTS = {k: json.loads(json.dumps(globals()[n])) for k, n in CONFIG_RULES.items()}
+
+
+def apply_config(cfg: dict) -> None:
+    """把設定檔的規則類參數套用到程式常數；設定檔沒有的欄位維持程式預設值。"""
+    for key, name in CONFIG_RULES.items():
+        globals()[name] = cfg[key] if key in cfg else json.loads(json.dumps(_CODE_DEFAULTS[key]))
+
+
+apply_config(load_config())
 
 
 def _fetch_join_drafts() -> list[dict] | None:
-    """以關鍵字搜尋平台，取回標題含「預告／草案」且與職安相關者；全部請求失敗時回傳 None。"""
+    """以關鍵字查詢平臺（進行中＋已結束），取回標題含「預告／草案」且與職安相關者；全部請求失敗時回傳 None。"""
     from datetime import timedelta, timezone
-    from urllib.parse import quote
     import urllib3; urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
     tw = timezone(timedelta(hours=8))
     to_iso = lambda ms: datetime.fromtimestamp(ms / 1000, tw).date().isoformat() if ms else ""
+    src = DRAFT_SOURCE
     found: dict[str, dict] = {}
     any_ok = False
     for kw in DRAFT_KEYWORDS:
-        for page in range(1, 6):
-            try:
-                resp = requests.get(_JOIN_SEARCH.format(kw=quote(kw), page=page),
-                                    headers={"User-Agent": USER_AGENT}, timeout=30, verify=False)
-                resp.raise_for_status()
-                data = resp.json()
-            except Exception as e:
-                print(f"  預告草案搜尋失敗（{kw} 第{page}頁）：{e}", file=sys.stderr)
-                break
-            any_ok = True
-            for it in data.get("result", []):
-                title = it.get("policyTitle") or ""
-                if not re.search(r"預告|草案", title) or not it.get("policyUid"):
-                    continue
-                org = " ".join(filter(None, [it.get("pubGovName"), it.get("undertakeGov"), it.get("gazetteOrganDisplayName")]))
-                if not (any(k in title for k in OSH_KEYWORDS) or "職業安全衛生署" in org):
-                    continue
-                found[it["policyUid"]] = {
-                    "uid": it["policyUid"],
-                    "title": title.strip(),
-                    "publish": to_iso(it.get("publishDate")),
-                    "offline": to_iso(it.get("offlineDate")),
-                    "org": it.get("pubGovName") or it.get("gazetteOrganDisplayName") or "",
-                    "url": _JOIN_DETAIL.format(uid=it["policyUid"]),
-                }
-            if page >= int(data.get("totalPages") or 1):
-                break
+        for search_type in src["search_types"]:
+            for page in range(1, int(src["max_pages"]) + 1):
+                body = {"page": page, "size": int(src["page_size"]), "keyword": kw, "organization": "", "period": "all",
+                        "searchType": search_type, "year": "", "searchScope": "", "onlyDataTypeBasic": False,
+                        "queryMode": "", "enablePeriod": True}
+                try:
+                    resp = requests.post(f"{src['endpoint']}?page={page}&size={int(src['page_size'])}&sort=publishDate,desc",
+                                         json=body, headers={"User-Agent": USER_AGENT}, timeout=30, verify=False)
+                    resp.raise_for_status()
+                    data = resp.json()
+                    if data.get("success") is False:
+                        raise ValueError(data.get("result"))
+                except Exception as e:
+                    print(f"  預告草案查詢失敗（{kw}／{search_type} 第{page}頁）：{e}", file=sys.stderr)
+                    break
+                any_ok = True
+                for it in data.get("result") or []:
+                    title = it.get("policyTitle") or ""
+                    if not re.search(r"預告|草案", title) or not it.get("policyUid"):
+                        continue
+                    org = " ".join(filter(None, [it.get("pubGovName"), it.get("undertakeGov"), it.get("masterOrganizationName")]))
+                    if not (any(k in title for k in OSH_KEYWORDS) or "職業安全衛生署" in org):
+                        continue
+                    found[it["policyUid"]] = {
+                        "uid": it["policyUid"],
+                        "title": title.strip(),
+                        "publish": to_iso(it.get("publishDate")),
+                        "offline": to_iso(it.get("offlineDate")),
+                        "org": it.get("pubGovName") or it.get("masterOrganizationName") or "",
+                        "url": src["detail_url"].format(uid=it["policyUid"]),
+                    }
+                if page >= int(data.get("totalPages") or 1):
+                    break
     return list(found.values()) if any_ok else None
 
 
@@ -1819,13 +1926,24 @@ def update_drafts() -> tuple[list[dict], list[dict]]:
     first_run = not DRAFT_CACHE.exists()
     fresh = _fetch_join_drafts()
     new: list[dict] = []
+    record_health("drafts", "公共政策網路參與平臺預告", "drafts", fresh is not None, len(fresh or []),
+                  "" if fresh is not None else "平臺查詢全部失敗")
     if fresh is None:
         print("  預告草案：平台無法連線，沿用快取。", file=sys.stderr)
     else:
+        today = date.today().isoformat()
+        recent = (date.today() - timedelta(days=int(DRAFT_SOURCE["notify_recent_days"]))).isoformat()
+        late = 0
         for it in fresh:
             if it["uid"] not in cache and not first_run:
-                new.append(it)
+                # 來源中斷期間漏掉、如今預告期已過的舊草案：只入庫，不當成新預告通知
+                if (it.get("offline") or "") >= today or (it.get("publish") or "") >= recent:
+                    new.append(it)
+                else:
+                    late += 1
             cache[it["uid"]] = it
+        if late:
+            print(f"  預告草案：補入 {late} 筆過去漏抓、預告期已過的草案（不寄通知）。")
         DRAFT_CACHE.write_text(json.dumps({"items": cache}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         print(f"預告草案：共 {len(cache)} 筆（本次新增 {len(new)} 筆）。")
     items = sorted(cache.values(), key=lambda x: x.get("publish", ""), reverse=True)
@@ -1869,6 +1987,53 @@ def guess_category(name: str) -> str:
     return "其他"
 
 
+# ============================================================
+# 資料來源監控：記錄每個來源的最後嘗試／成功時間，依設定天數判斷綠／黃／紅燈
+# ============================================================
+HEALTH_FILE = Path("osh_source_health.json")
+HEALTH_KIND_LABEL = {"news": "新聞", "drafts": "預告草案", "law_xml": "法規資料庫", "attachments": "附表檢查"}
+_health: dict | None = None
+
+
+def _now_tw() -> str:
+    from datetime import timezone
+    return datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M")
+
+
+def record_health(key: str, name: str, kind: str, ok: bool, count: int = 0, error: str = "") -> None:
+    """記一筆來源抓取結果；成功時更新最後成功時間，失敗時保留上次成功時間。"""
+    global _health
+    if _health is None:
+        _health = _read_json(HEALTH_FILE) or {}
+    e = _health.setdefault(key, {})
+    e.update({"name": name, "kind": kind, "last_try": _now_tw(), "last_try_ok": bool(ok), "count": int(count), "error": (error or "")[:200]})
+    if ok:
+        e["last_ok"] = e["last_try"]
+        e["alerted"] = False
+
+
+def save_health() -> None:
+    if _health is not None:
+        HEALTH_FILE.write_text(json.dumps(_health, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def health_status(config: dict) -> list[dict]:
+    """每個來源一筆：status＝ok（綠）／warn（黃：最近失敗但仍在天數內）／fail（紅：超過天數沒成功）。"""
+    data = _health if _health is not None else (_read_json(HEALTH_FILE) or {})
+    stale = {**DEFAULT_CONFIG["health_stale_days"], **(config.get("health_stale_days") or {})}
+    now = datetime.strptime(_now_tw(), "%Y-%m-%d %H:%M")
+    out = []
+    for key, e in data.items():
+        days = stale.get(e.get("kind"), 7)
+        last_ok = e.get("last_ok")
+        age = (now - datetime.strptime(last_ok, "%Y-%m-%d %H:%M")).total_seconds() / 86400 if last_ok else None
+        status = "fail" if age is None or age > days else ("ok" if e.get("last_try_ok") else "warn")
+        out.append({**e, "key": key, "status": status, "stale_days": days,
+                    "kind_label": HEALTH_KIND_LABEL.get(e.get("kind"), e.get("kind"))})
+    order = {"fail": 0, "warn": 1, "ok": 2}
+    return sorted(out, key=lambda x: (order[x["status"]], x.get("kind", ""), x.get("name", "")))
+
+
 def check_duty_attachments() -> dict:
     """比對法規頁上的附表附件 FileId 與試算資料的依據版本（法務部網站僅本機排程連得到）。"""
     result = {"checked": date.today().isoformat(), "changed": [], "error": ""}
@@ -1887,6 +2052,8 @@ def check_duty_attachments() -> dict:
             if found.get(table) != fid:
                 result["changed"].append({"law": spec["law"], "table": table, "was": fid, "now": found.get(table, "")})
     ATTACH_CHECK.write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
+    record_health("attachments", "事業義務試算附表", "attachments", not result["error"],
+                  sum(len(s["files"]) for s in DUTY_ATTACHMENTS.values()), result["error"])
     return result
 
 
@@ -2527,11 +2694,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   .ds-count {{ font-size:0.75rem; color:var(--ink-soft); margin-left:auto; }}
   .ds-ts {{ font-size:0.6875rem; color:var(--ink-soft); white-space:nowrap; }}
   .ds-section-hd {{ font-size:0.6875rem; font-weight:700; letter-spacing:.08em; color:var(--ink-soft); text-transform:uppercase; padding:10px 0 4px; }}
-  .ds-xml-row {{ display:flex; gap:8px; align-items:center; font-size:0.8125rem; padding:6px 0; }}
-  .ds-xml-age {{ font-size:0.75rem; padding:2px 7px; border-radius:99px; font-weight:600; }}
-  .ds-xml-fresh {{ background:var(--success-bg); color:var(--success); }}
-  .ds-xml-old {{ background:var(--warning-bg); color:var(--warning); }}
-  .ds-xml-stale {{ background:var(--danger-bg); color:var(--danger); }}
+  .ds-extra .ds-name {{ font-weight:400; color:var(--ink-soft); }}
+  .ds-foot {{ margin-top:14px; font-size:0.75rem; color:var(--ink-soft); }}
   /* 條文內嵌預覽卡 */
   .art-preview-card {{ background:var(--warning-bg); border:1px solid var(--brass); border-radius:6px; padding:10px 13px; margin:8px 0; font-size:0.8125rem; line-height:1.75; color:var(--ink); position:relative; }}
   .art-preview-card .apv-no {{ font-weight:700; color:var(--stamp); margin-bottom:4px; font-size:0.8125rem; display:block; }}
@@ -2840,8 +3004,24 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   .duty-dl{{ display:grid; grid-template-columns:auto 1fr; gap:6px 16px; margin:12px 0 0; font-size:0.8125rem; }}
   .duty-dl dt{{ color:var(--text-2); }}
   .duty-dl dd{{ margin:0; }}
+  .duty-dl dd.is-changed{{ font-weight:600; }}
+  .duty-alt.is-changed{{ background:var(--warning-bg); }}
   .duty-alt{{ display:flex; gap:8px; margin-top:12px; padding:8px 12px; background:var(--bg-muted); border-radius:var(--radius); font-size:0.8125rem; }}
   .duty-disclaimer{{ font-size:0.75rem; color:var(--text-3); line-height:1.6; }}
+  /* 圖示化：ⓘ 摺疊說明、狀態圖示顏色、字型失敗時的文字退路 */
+  details.note{{ margin:4px 0 16px; font-size:0.8125rem; color:var(--text-2); max-width:72em; }}
+  details.note > summary{{ display:inline-flex; align-items:center; gap:6px; cursor:pointer; list-style:none; color:var(--text-2); }}
+  details.note > summary::-webkit-details-marker{{ display:none; }}
+  details.note > summary .ti{{ color:var(--blue); font-size:1rem; }}
+  details.note[open] > summary{{ color:var(--text); }}
+  details.note > div{{ margin-top:6px; padding:8px 12px; border-left:3px solid var(--blue-light); line-height:1.7; }}
+  details.note.note-sm{{ margin:4px 0; font-size:0.75rem; }}
+  .ds-ic{{ font-size:1rem; }} .ds-ic-ok{{ color:var(--success); }} .ds-ic-warn{{ color:var(--warning); }} .ds-ic-fail{{ color:var(--danger); }}
+  .tip-red{{ color:#f87171; }} .tip-yellow{{ color:#fbbf24; }}
+  .badge .ti{{ font-size:0.875rem; }}
+  .sc-icon.ti{{ font-size:1.5rem; color:var(--blue); }}
+  .no-icon-font [data-ic]{{ display:none !important; }}
+  .no-icon-font .icon-only::after{{ content:attr(aria-label); font-size:0.75rem; }}
   .detect-days{{ display:inline-flex; align-items:center; gap:4px; font-size:0.8125rem; color:var(--text-2); white-space:nowrap; }}
   .detect-days[hidden]{{ display:none; }}
   .detect-days select{{ min-height:32px; padding:2px 8px; border:1px solid var(--border); border-radius:var(--radius); background:var(--surface); color:var(--text); }}
@@ -2954,11 +3134,11 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 <body>
 <header class="topbar">
   <div class="topbar-brand">
-    <span class="logo-mark" aria-hidden="true"><i class="ti ti-shield-check"></i></span>
+    <span class="logo-mark" aria-hidden="true"><i data-ic="brand"></i></span>
     <h1>職安法規觀測站</h1>
   </div>
   <div class="topbar-meta" title="資料產生時間（台灣時間）">
-    <i class="ti ti-clock" aria-hidden="true"></i><span>更新 <b>{generated_at}</b></span>
+    <i data-ic="clock" aria-hidden="true"></i><span>更新 <b>{generated_at}</b></span>
     <span class="sep" aria-hidden="true"></span><span><b>{registry_count}</b> 筆法規</span>
     <span class="sep" aria-hidden="true"></span><span><b>{news_count}</b> 則動態</span>
   </div>
@@ -2966,37 +3146,37 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     <button class="icon-btn" id="ds-btn" onclick="openDataStatus()" title="資料來源狀態">
       <span class="data-status-dot ds-ok" id="ds-indicator"></span><span class="icon-btn-label">資料狀態</span>
     </button>
-    <button class="icon-btn" id="theme-toggle" title="切換深色/淺色主題" aria-label="切換深色/淺色主題" onclick="toggleTheme()"><i class="ti ti-moon" aria-hidden="true"></i></button>
+    <button class="icon-btn icon-only" id="theme-toggle" title="切換深色/淺色主題" aria-label="切換深色/淺色主題" onclick="toggleTheme()"><i data-ic="theme-dark" aria-hidden="true"></i></button>
   </div>
 </header>
 <nav class="sidebar" id="sidebar">
   <div class="sidebar-logo">
-    <span class="logo-mark" aria-hidden="true"><i class="ti ti-shield-check"></i></span>
+    <span class="logo-mark" aria-hidden="true"><i data-ic="brand"></i></span>
     <span class="sidebar-logo-text"><b>職安法規觀測站</b><span>職業安全衛生法規查詢</span></span>
   </div>
   <div class="sidebar-nav">
     <div class="sidebar-section-label">法規</div>
-    <button class="sidebar-btn active" data-tab="registry" title="現行法規總覽"><span class="snav-icon"><i class="ti ti-list-details" aria-hidden="true"></i></span><span class="snav-label">現行法規總覽</span></button>
-    <button class="sidebar-btn" data-tab="changes" title="異動與預告"><span class="snav-icon"><i class="ti ti-git-compare" aria-hidden="true"></i></span><span class="snav-label">異動與預告</span></button>
-    <button class="sidebar-btn" data-tab="lookup" title="快速情境查詢"><span class="snav-icon"><i class="ti ti-compass" aria-hidden="true"></i></span><span class="snav-label">快速情境查詢</span></button>
-    <button class="sidebar-btn" data-tab="duty" title="事業義務試算"><span class="snav-icon"><i class="ti ti-building-factory-2" aria-hidden="true"></i></span><span class="snav-label">事業義務試算</span></button>
+    <button class="sidebar-btn active" data-tab="registry" title="現行法規總覽"><span class="snav-icon"><i data-ic="nav-registry" aria-hidden="true"></i></span><span class="snav-label">現行法規總覽</span></button>
+    <button class="sidebar-btn" data-tab="changes" title="異動與預告"><span class="snav-icon"><i data-ic="nav-changes" aria-hidden="true"></i></span><span class="snav-label">異動與預告</span></button>
+    <button class="sidebar-btn" data-tab="lookup" title="快速情境查詢"><span class="snav-icon"><i data-ic="nav-lookup" aria-hidden="true"></i></span><span class="snav-label">快速情境查詢</span></button>
+    <button class="sidebar-btn" data-tab="duty" title="事業義務試算"><span class="snav-icon"><i data-ic="nav-duty" aria-hidden="true"></i></span><span class="snav-label">事業義務試算</span></button>
     <div class="sidebar-section-label">動態</div>
-    <button class="sidebar-btn" data-tab="news" title="最新動態"><span class="snav-icon"><i class="ti ti-news" aria-hidden="true"></i></span><span class="snav-label">最新動態</span></button>
+    <button class="sidebar-btn" data-tab="news" title="最新動態"><span class="snav-icon"><i data-ic="nav-news" aria-hidden="true"></i></span><span class="snav-label">最新動態</span></button>
   </div>
-  <div class="sidebar-footer"><i class="ti ti-device-desktop" aria-hidden="true"></i><span>收藏與讀取狀態<br>僅存於本機瀏覽器</span></div>
+  <div class="sidebar-footer"><i data-ic="device" aria-hidden="true"></i><span>收藏與讀取狀態<br>僅存於本機瀏覽器</span></div>
 </nav>
 <main class="main-area">
 <nav class="bottom-nav" id="bottomNav">
-  <button data-tab="registry" class="active"><i class="ti ti-list-details" aria-hidden="true"></i><span>法規</span></button>
-  <button data-tab="changes"><i class="ti ti-git-compare" aria-hidden="true"></i><span>異動</span></button>
-  <button data-tab="lookup"><i class="ti ti-compass" aria-hidden="true"></i><span>情境</span></button>
-  <button data-tab="duty"><i class="ti ti-building-factory-2" aria-hidden="true"></i><span>義務</span></button>
-  <button data-tab="news"><i class="ti ti-news" aria-hidden="true"></i><span>動態</span></button>
+  <button data-tab="registry" class="active"><i data-ic="nav-registry" aria-hidden="true"></i><span>法規</span></button>
+  <button data-tab="changes"><i data-ic="nav-changes" aria-hidden="true"></i><span>異動</span></button>
+  <button data-tab="lookup"><i data-ic="nav-lookup" aria-hidden="true"></i><span>情境</span></button>
+  <button data-tab="duty"><i data-ic="nav-duty" aria-hidden="true"></i><span>義務</span></button>
+  <button data-tab="news"><i data-ic="nav-news" aria-hidden="true"></i><span>動態</span></button>
 </nav>
 
   <section class="tabpanel" id="tab-news">
     <h2>最新動態</h2>
-    <p class="section-note">從勞動部及職業安全衛生署官方新聞稿擷取職安相關公告，自動去重後依日期排序。</p>
+    <details class="note"><summary><i data-ic="info"></i>勞動部與職安署的最新公告</summary><div>從勞動部及職業安全衛生署官方新聞稿擷取職安相關公告，自動去重後依日期排序。</div></details>
     <input class="search" id="newsSearch" placeholder="搜尋標題關鍵字…">
     <div class="controls">
       <button data-filter="all">全部<span class="filter-badge" id="badge-all"></span></button>
@@ -3006,10 +3186,10 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     </div>
     <div class="src-filters">
       <span class="src-filter-label">來源類型：</span>
-      <button class="src-filter-btn active" data-srctype="news">📰 新聞稿</button>
-      <button class="src-filter-btn active" data-srctype="notice">📋 公告</button>
-      <button class="src-filter-btn active" data-srctype="case">⚠️ 職災案例</button>
-      <button class="src-filter-btn" data-srctype="event">📅 活動訊息</button>
+      <button class="src-filter-btn active" data-srctype="news"><i data-ic="src-news"></i>新聞稿</button>
+      <button class="src-filter-btn active" data-srctype="notice"><i data-ic="src-notice"></i>公告</button>
+      <button class="src-filter-btn active" data-srctype="case"><i data-ic="src-case"></i>職災案例</button>
+      <button class="src-filter-btn" data-srctype="event"><i data-ic="src-event"></i>活動訊息</button>
     </div>
     <div class="hazard-bar" id="hazardBar"></div>
     <div class="board-area" id="board-area" style="display:none">
@@ -3017,12 +3197,12 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       <div class="board-pills" id="board-pills"></div>
     </div>
     <div class="view-toggle">
-      <button id="vbtn-magazine" class="active">☰ 摘要</button>
-      <button id="vbtn-list">≡ 列表</button>
-      <button id="vbtn-title">— 標題</button>
+      <button id="vbtn-magazine" class="active"><i data-ic="view-summary"></i>摘要</button>
+      <button id="vbtn-list"><i data-ic="view-list"></i>列表</button>
+      <button id="vbtn-title"><i data-ic="view-title"></i>標題</button>
       <div class="tool-btns">
-        <button class="tool-btn" onclick="document.getElementById('settings-modal').classList.add('open')" title="設定">⚙</button>
-        <button class="kbd-hint-btn" onclick="document.getElementById('kbd-modal').classList.add('open')">? 快捷鍵</button>
+        <button class="tool-btn" onclick="document.getElementById('settings-modal').classList.add('open')" title="設定" aria-label="設定"><i data-ic="settings"></i></button>
+        <button class="kbd-hint-btn" onclick="document.getElementById('kbd-modal').classList.add('open')"><i data-ic="keyboard"></i>快捷鍵</button>
       </div>
     </div>
     <div id="newsList"></div>
@@ -3030,18 +3210,18 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
   <section class="tabpanel active" id="tab-registry">
     <h2>現行法規總覽</h2>
-    <p class="section-note">職業安全衛生母法及附屬法規命令。點法規名稱可查看條文異動與罰則；「待確認」表示尚未取得官方驗證日期，標籤說明見右側「圖例」。</p>
+    <details class="note"><summary><i data-ic="info"></i>職安法規一覽，點名稱看條文異動與罰則</summary><div>職業安全衛生母法及附屬法規命令。點法規名稱可查看條文異動與罰則；「待確認」表示尚未取得官方驗證日期，標籤說明見右側「圖例」。</div></details>
     <div class="reg-toolbar">
       <div class="input-wrap">
-        <i class="ti ti-search input-icon" aria-hidden="true"></i>
+        <i class="input-icon" data-ic="search" aria-hidden="true"></i>
         <input id="lawSearch" placeholder="搜尋法規名稱或條文內容…" autocomplete="off" aria-label="搜尋法規">
       </div>
       <div class="view-btns seg" role="group" aria-label="檢視方式">
-        <button class="active" data-regview="table" title="表格"><i class="ti ti-table" aria-hidden="true"></i><span>表格</span></button>
-        <button data-regview="timeline" title="時間軸"><i class="ti ti-timeline" aria-hidden="true"></i><span>時間軸</span></button>
-        <button data-regview="graph" title="關係圖譜"><i class="ti ti-affiliate" aria-hidden="true"></i><span>圖譜</span></button>
-        <button data-regview="matrix" title="風險矩陣"><i class="ti ti-chart-dots-3" aria-hidden="true"></i><span>矩陣</span></button>
-        <button data-regview="penalty" title="罰則表"><i class="ti ti-coin" aria-hidden="true"></i><span>罰則表</span></button>
+        <button class="active" data-regview="table" title="表格"><i data-ic="view-table" aria-hidden="true"></i><span>表格</span></button>
+        <button data-regview="timeline" title="時間軸"><i data-ic="view-timeline" aria-hidden="true"></i><span>時間軸</span></button>
+        <button data-regview="graph" title="關係圖譜"><i data-ic="view-graph" aria-hidden="true"></i><span>圖譜</span></button>
+        <button data-regview="matrix" title="風險矩陣"><i data-ic="view-matrix" aria-hidden="true"></i><span>矩陣</span></button>
+        <button data-regview="penalty" title="罰則表"><i data-ic="view-penalty" aria-hidden="true"></i><span>罰則表</span></button>
       </div>
     </div>
     <div class="cat-filters" id="catFilters"></div>
@@ -3051,14 +3231,14 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         <button data-lawfilter="unread">未讀<span id="unread-law-count" class="unread-law-count"></span></button>
         <button data-lawfilter="recent3m">近 3 月修正</button>
         <button data-lawfilter="recent">近 1 年修正</button>
-        <button data-lawfilter="upcoming"><i class="ti ti-calendar-event" aria-hidden="true"></i>即將施行<span id="upcoming-count" class="filter-badge"></span></button>
-        <button data-lawfilter="detected" title="依觀測站偵測到新版本的日期（官方公開資料常晚於修正發布日）"><i class="ti ti-radar" aria-hidden="true"></i>近期偵測<span id="detected-count" class="filter-badge"></span></button>
+        <button data-lawfilter="upcoming"><i data-ic="upcoming" aria-hidden="true"></i>即將施行<span id="upcoming-count" class="filter-badge"></span></button>
+        <button data-lawfilter="detected" title="依觀測站偵測到新版本的日期（官方公開資料常晚於修正發布日）"><i data-ic="detected" aria-hidden="true"></i>近期偵測<span id="detected-count" class="filter-badge"></span></button>
         <label class="detect-days" id="detectDaysBox" hidden>近 <select id="detectDays" aria-label="偵測天數"></select> 天</label>
-        <button data-lawfilter="starred"><i class="ti ti-star" aria-hidden="true"></i>已收藏</button>
+        <button data-lawfilter="starred"><i data-ic="star" aria-hidden="true"></i>已收藏</button>
         <span class="sep" aria-hidden="true"></span>
-        <button class="penalty-filter-btn" id="penaltyFilterBtn" onclick="togglePenaltyFilter()"><i class="ti ti-alert-triangle" aria-hidden="true"></i>有罰則</button>
-        <button class="penalty-filter-btn" id="inspectFocusBtn" onclick="toggleInspectFilter()"><i class="ti ti-zoom-check" aria-hidden="true"></i>稽查重點</button>
-        <button id="markAllReadBtn" class="text-btn" onclick="markAllLawsRead()" style="display:none"><i class="ti ti-checks" aria-hidden="true"></i>全部標為已讀</button>
+        <button class="penalty-filter-btn" id="penaltyFilterBtn" onclick="togglePenaltyFilter()"><i data-ic="penalty" aria-hidden="true"></i>有罰則</button>
+        <button class="penalty-filter-btn" id="inspectFocusBtn" onclick="toggleInspectFilter()"><i data-ic="inspect" aria-hidden="true"></i>稽查重點</button>
+        <button id="markAllReadBtn" class="text-btn" onclick="markAllLawsRead()" style="display:none"><i data-ic="checks" aria-hidden="true"></i>全部標為已讀</button>
       </div>
       <div class="reg-bar-right">
         <div class="seg seg-sm" role="group" aria-label="排序">
@@ -3068,9 +3248,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           <button data-sort="name">名稱</button>
         </div>
         <div class="reg-tools">
-          <button class="icon-btn" onclick="openCompare()" title="法規並排對比"><i class="ti ti-columns" aria-hidden="true"></i><span class="icon-btn-label">對比</span></button>
-          <button class="icon-btn" onclick="switchTab('duty')" title="依事業分類試算應辦義務"><i class="ti ti-list-check" aria-hidden="true"></i><span class="icon-btn-label">義務試算</span></button>
-          <button class="icon-btn" id="legend-toggle-btn" onclick="document.getElementById('legend-panel').classList.toggle('open');this.classList.toggle('active');saveUiPrefs()" title="圖例說明"><i class="ti ti-info-circle" aria-hidden="true"></i><span class="icon-btn-label">圖例</span></button>
+          <button class="icon-btn" onclick="openCompare()" title="法規並排對比"><i data-ic="compare" aria-hidden="true"></i><span class="icon-btn-label">對比</span></button>
+          <button class="icon-btn" onclick="switchTab('duty')" title="依事業分類試算應辦義務"><i data-ic="guide" aria-hidden="true"></i><span class="icon-btn-label">義務試算</span></button>
+          <button class="icon-btn" id="legend-toggle-btn" onclick="document.getElementById('legend-panel').classList.toggle('open');this.classList.toggle('active');saveUiPrefs()" title="圖例說明"><i data-ic="info" aria-hidden="true"></i><span class="icon-btn-label">圖例</span></button>
         </div>
       </div>
     </div>
@@ -3097,7 +3277,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       </div>
       <div class="legend-row">
         <span class="legend-label">稽查</span>
-        <span class="legend-item"><span class="meta-item meta-danger"><i class="ti ti-zoom-check" aria-hidden="true"></i>稽查重點 #1</span>勞動檢查常見缺失，數字為嚴重度排名</span>
+        <span class="legend-item"><span class="meta-item meta-danger"><i data-ic="inspect" aria-hidden="true"></i>稽查重點 #1</span>勞動檢查常見缺失，數字為嚴重度排名</span>
       </div>
       <div class="legend-row">
         <span class="legend-label">合規風險</span>
@@ -3108,7 +3288,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       </div>
       <div class="legend-row">
         <span class="legend-label">資料來源</span>
-        <span class="legend-item"><span class="src-link">全文<i class="ti ti-external-link" aria-hidden="true"></i></span>全國法規資料庫，每日自動更新</span>
+        <span class="legend-item"><span class="src-link">全文<i data-ic="external" aria-hidden="true"></i></span>全國法規資料庫，每日自動更新</span>
         <span class="legend-item"><span class="src-note" style="margin:0">手動</span>手動維護</span>
         <span class="legend-item"><span class="src-note" style="margin:0">指引</span>OSHA 技術指引（手動）</span>
       </div>
@@ -3149,7 +3329,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       <button data-chgmode="drafts">預告中的草案<span id="draftBadge" class="draft-badge"></span></button>
     </div>
     <div id="chgPaneChanges">
-      <p class="section-note">跨法規彙整近期被修正、增訂或刪除的條文，並以紅（刪除）、綠（新增）標出前後差異；點法規名稱展開條文，「開啟法規」可看完整內容與更早的修正。</p>
+      <details class="note"><summary><i data-ic="info"></i>近期條文異動，紅色為刪除、綠色為新增</summary><div>跨法規彙整近期被修正、增訂或刪除的條文，並以紅（刪除）、綠（新增）標出前後差異；點法規名稱展開條文，「開啟法規」可看完整內容與更早的修正。</div></details>
       <div class="chg-controls">
         <select id="chgDays">
           <option value="30">近 30 天</option>
@@ -3164,7 +3344,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       <div id="changesList"></div>
     </div>
     <div id="chgPaneDrafts" style="display:none">
-      <p class="section-note">來自行政院「公共政策網路參與平臺」的職安相關法規預告（每日更新）。預告期間可對草案表達意見；法規正式公布後，會在這裡註明。</p>
+      <details class="note"><summary><i data-ic="info"></i>職安法規修正草案預告（每日更新）</summary><div>來自行政院「公共政策網路參與平臺」的職安相關法規預告（每日更新）。預告期間可對草案表達意見；法規正式公布後，會在這裡註明。</div></details>
       <div class="chg-controls">
         <select id="draftRange">
           <option value="open">預告中（可表達意見）</option>
@@ -3180,14 +3360,14 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
   <section class="tabpanel" id="tab-duty">
     <h2>事業義務試算</h2>
-    <p class="section-note">依《職業安全衛生管理辦法》第 2 條附表一判定事業分類，再依勞工人數試算管理單位、人員配置等義務。結果僅供參考，實際認定以轄區勞動檢查機構為準。</p>
+    <details class="note"><summary><i data-ic="info"></i>判定事業分類並試算應辦義務（僅供參考）</summary><div>依《職業安全衛生管理辦法》第 2 條附表一判定事業分類，再依勞工人數試算管理單位、人員配置等義務。結果僅供參考，實際認定以轄區勞動檢查機構為準。</div></details>
     <div class="duty-layout">
       <form class="duty-form" id="dutyForm" autocomplete="off" onsubmit="return false">
         <div class="duty-card">
           <h3 class="duty-step"><span>1</span>事業分類</h3>
           <label class="duty-label" for="dutyIndustry">行業</label>
           <div class="input-wrap">
-            <i class="ti ti-search input-icon" aria-hidden="true"></i>
+            <i class="input-icon" data-ic="search" aria-hidden="true"></i>
             <input id="dutyIndustry" class="duty-input" placeholder="例如：便利商店、餐廳、半導體、營造、銀行…">
           </div>
           <div class="duty-suggest" id="dutySuggest"></div>
@@ -3206,7 +3386,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           <div id="dutySingleBox">
             <label class="duty-label" for="dutyWorkers">本事業單位勞工人數</label>
             <input id="dutyWorkers" class="duty-input" type="number" min="1" inputmode="numeric" placeholder="人數">
-            <div class="duty-hint">含承攬人、再承攬人之勞工及其他受指揮監督之人員，於同一期間、同一工作場所作業之總人數（管理辦法第 3-2 條）。</div>
+            <details class="note note-sm"><summary><i data-ic="info"></i>人數含承攬人勞工</summary><div>含承攬人、再承攬人之勞工及其他受指揮監督之人員，於同一期間、同一工作場所作業之總人數（管理辦法第 3-2 條）。</div></details>
             <div id="dutyMfgBox" class="duty-sub" hidden>
               <label class="duty-label" for="dutyMfgUnit">所屬從事製造之一級單位勞工人數（最大者）</label>
               <input id="dutyMfgUnit" class="duty-input" type="number" min="0" inputmode="numeric">
@@ -3214,9 +3394,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             </div>
           </div>
           <div id="dutyMultiBox" hidden>
-            <div class="duty-hint">各據點依自身勞工人數辦理（管理辦法第 6 條第 1 項）；總機構另依全事業總人數辦理（第 6 條第 2 項、第 3-2 條第 2 項）。總機構本身有作業勞工時，也列為一個據點。</div>
+            <details class="note note-sm"><summary><i data-ic="info"></i>各據點分別計算，總機構另依總人數</summary><div>各據點依自身勞工人數辦理（管理辦法第 6 條第 1 項）；總機構另依全事業總人數辦理（第 6 條第 2 項、第 3-2 條第 2 項）。總機構本身有作業勞工時，也列為一個據點。</div></details>
             <div id="dutyBranches"></div>
-            <button type="button" class="icon-btn duty-add" id="dutyAddBranch"><i class="ti ti-plus" aria-hidden="true"></i><span>新增據點</span></button>
+            <button type="button" class="icon-btn duty-add" id="dutyAddBranch"><i data-ic="plus" aria-hidden="true"></i><span>新增據點</span></button>
             <div class="duty-total" id="dutyTotalLine"></div>
           </div>
         </div>
@@ -3236,7 +3416,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
   <section class="tabpanel" id="tab-lookup">
     <h2>快速情境查詢</h2>
-    <p class="scenario-intro">依作業類型或管理情境快速定位相關法規。點擊情境卡片展開相關法規，再點選法規名稱即可在右側抽屜查看詳情。</p>
+    <details class="note"><summary><i data-ic="info"></i>依作業情境找出相關法規</summary><div>依作業類型或管理情境快速定位相關法規。點擊情境卡片展開相關法規，再點選法規名稱即可在右側抽屜查看詳情。</div></details>
     <input type="text" id="scenarioSearch" class="scenario-search" placeholder="搜尋情境名稱、說明或法規…">
     <div class="scenario-grid" id="scenarioGrid"></div>
   </section>
@@ -3248,7 +3428,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 </main>
 <div id="settings-modal" class="settings-modal" onclick="if(event.target===this)this.classList.remove('open')">
   <div class="settings-box">
-    <h3>⚙ 設定</h3>
+    <h3><i data-ic="settings"></i> 設定</h3>
     <div class="settings-row">
       <label>字體大小 <span id="font-size-label">14px</span></label>
       <input type="range" id="font-size-range" min="12" max="20" value="14" step="1">
@@ -3279,7 +3459,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 <div id="ctx-menu" class="ctx-menu" style="display:none"></div>
 <div id="ds-modal" class="ds-modal" onclick="if(event.target===this)closeDataStatus()">
   <div class="ds-box">
-    <h3>資料來源狀態 <button onclick="closeDataStatus()" style="background:none;border:none;cursor:pointer;font-size:1.25rem;color:var(--ink-soft);padding:0 4px">✕</button></h3>
+    <h3>資料來源狀態 <button class="icon-only" onclick="closeDataStatus()" aria-label="關閉" style="background:none;border:none;cursor:pointer;font-size:1.25rem;color:var(--ink-soft);padding:0 4px"><i data-ic="close"></i></button></h3>
     <div id="ds-content"></div>
   </div>
 </div>
@@ -3287,8 +3467,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 <div id="compare-modal" class="compare-modal" onclick="if(event.target===this)closeCompare()">
   <div class="compare-box">
     <div class="compare-header">
-      <h3>⚖ 法規並排對比</h3>
-      <button onclick="closeCompare()">✕</button>
+      <h3><i data-ic="compare-title"></i> 法規並排對比</h3>
+      <button class="icon-only" onclick="closeCompare()" aria-label="關閉"><i data-ic="close"></i></button>
     </div>
     <div class="compare-selects">
       <div class="compare-filter-wrap">
@@ -3326,11 +3506,11 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 <div id="law-drawer">
   <div id="drawer-header">
     <h2 id="drawer-title"></h2>
-    <button id="drawer-expand" type="button" onclick="toggleDrawerExpand()" title="展開" aria-label="展開"><i class="ti ti-arrows-maximize" aria-hidden="true"></i></button>
-    <button id="drawer-close" onclick="closeDrawer()" title="關閉">✕</button>
+    <button id="drawer-expand" class="icon-only" type="button" onclick="toggleDrawerExpand()" title="展開" aria-label="展開"><i data-ic="expand" aria-hidden="true"></i></button>
+    <button id="drawer-close" class="icon-only" onclick="closeDrawer()" title="關閉" aria-label="關閉"><i data-ic="close"></i></button>
   </div>
   <div id="drawer-body"></div>
-  <div class="drawer-footer-bar"><button onclick="closeDrawer()">✕ 關閉</button></div>
+  <div class="drawer-footer-bar"><button onclick="closeDrawer()"><i data-ic="close"></i> 關閉</button></div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
@@ -3359,8 +3539,31 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   const ATTACH_CHECK = {attach_check_json};
   const UI_CONFIG = {ui_config_json};
   var _uiRestoring = true;  // 載入還原完成前不存介面選擇（見 restoreUiPrefs）
+  // ── 圖示：<i data-ic="代號"> 依 ICONS 對照表套上圖示字型；新加入畫面的元素也自動套用
+  const ICONS = {icons_json};
+  function ic(key, cls) {{ return '<i data-ic="' + key + '"' + (cls ? ' class="' + cls + '"' : '') + ' aria-hidden="true"></i>'; }}
+  function applyIcons(root) {{
+    (root || document).querySelectorAll('[data-ic]').forEach(function(el) {{
+      var name = ICONS[el.dataset.ic];
+      if (!name || el.dataset.icDone === name) return;
+      el.classList.forEach(function(c) {{ if (/^ti(-|$)/.test(c)) el.classList.remove(c); }});
+      el.classList.add('ti', 'ti-' + name);
+      el.dataset.icDone = name;
+      if (!el.hasAttribute('aria-hidden')) el.setAttribute('aria-hidden', 'true');
+    }});
+  }}
+  applyIcons(document);
+  new MutationObserver(function(muts) {{
+    muts.forEach(function(m) {{ m.addedNodes.forEach(function(n) {{ if (n.nodeType === 1) {{ if (n.dataset && n.dataset.ic) applyIcons(n.parentNode); else applyIcons(n); }} }}); }});
+  }}).observe(document.body, {{childList: true, subtree: true}});
+  // 圖示字型載入失敗：隱藏圖示，純圖示按鈕改顯示文字（取 aria-label）
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function() {{
+    if (!document.fonts.check('16px "tabler-icons"')) document.documentElement.classList.add('no-icon-font');
+  }});
   const CNS_ISO = {cns_iso_json};
   const SOURCE_STATUS = {source_status_json};
+  const HEALTH = {health_json};
+  const HEALTH_KINDS = {health_kinds_json};  // 資料來源種類：顯示順序與名稱
   const XML_CACHE_INFO = {xml_cache_json};
   const LAW_DIFFS = {law_diffs_json};
   const DRAFTS = {drafts_json};
@@ -3662,8 +3865,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
   // 勞工健康服務（每一版規則各算一次；未施行者前端以預覽呈現）
   function dutyHealth(cls, n, special, dispersed) {{
-    return HEALTH_RULES.map(function(R) {{
-      var out = {{effective: R.effective, law: R.law, lines: [], arts: []}};
+    var today = _isoDaysAgo(0);
+    return HEALTH_RULES.filter(function(R) {{ return !R.until || R.until >= today; }}).map(function(R) {{
+      var out = {{effective: R.effective, until: R.until, version: R.version_label, law: R.law, lines: [], arts: []}};
       function line(label, text) {{ out.lines.push({{label: label, text: text}}); }}
       var big = n >= 300 || special >= 50;
       if (big) {{
@@ -3691,8 +3895,10 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       }} else {{
         line('勞工健康服務', '勞工人數未滿 50 人，未達應辦理臨場健康服務之規模');
       }}
-      // 第13條健康管理方案（第二、三類且無特別危害健康作業）
-      if (cls !== 1 && special === 0 && dispersed && n >= 100) {{
+      // 第13條健康管理方案：第二、三類、工作場所分散；是否限「未具特別危害健康作業」依各版規則參數
+      // （附表七備註：50–99 人且未具特別危害健康作業者不適用）
+      var art13ok = cls !== 1 && dispersed && n >= 50 && (!R.art13_requires_no_special || special === 0) && !(n <= 99 && special === 0);
+      if (art13ok) {{
         var a = _pickRow(R.art13, n);
         if (a) {{
           out.arts.push('13');
@@ -3742,7 +3948,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         '<div class="duty-branch-row">' +
           '<input class="duty-input" data-f="name" value="' + v('name') + '" placeholder="據點名稱" aria-label="據點名稱">' +
           '<input class="duty-input" data-f="n" type="number" min="0" inputmode="numeric" value="' + v('n') + '" placeholder="人數" aria-label="勞工人數">' +
-          '<button type="button" class="icon-btn" data-del title="刪除據點" aria-label="刪除據點"' + (dutyState.branches.length <= 1 ? ' disabled' : '') + '><i class="ti ti-trash" aria-hidden="true"></i></button>' +
+          '<button type="button" class="icon-btn" data-del title="刪除據點" aria-label="刪除據點"' + (dutyState.branches.length <= 1 ? ' disabled' : '') + '><i data-ic="trash" aria-hidden="true"></i></button>' +
         '</div>' +
         '<details class="duty-branch-more"><summary>行業與其他條件</summary>' +
           '<label class="duty-label">行業（與主分類不同時再選）</label>' +
@@ -3825,18 +4031,39 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   var DUTY_ST = {{must: ['應辦理', 'badge-red'], cond: ['視情況', 'badge-yellow'], opt: ['得適用', 'badge-blue'], no: ['不適用', 'badge-gray']}};
   function _dutyListHtml(items) {{
     return '<div class="duty-list">' + items.map(function(x) {{
-      return '<div class="duty-item duty-st-' + x.status + '"><div class="duty-item-head"><span class="badge ' + DUTY_ST[x.status][1] + '">' + DUTY_ST[x.status][0] + '</span><b>' + x.title + '</b>' +
+      return '<div class="duty-item duty-st-' + x.status + '"><div class="duty-item-head"><span class="badge ' + DUTY_ST[x.status][1] + '">' + ic('duty-' + x.status) + ' ' + DUTY_ST[x.status][0] + '</span><b>' + x.title + '</b>' +
         '<span class="duty-arts">' + _artLinks(x.law, x.arts) + '</span></div><div class="duty-item-text">' + x.text + '</div></div>';
     }}).join('') + '</div>';
   }}
+  // 頻率換算成「次/年」再比較，避免「4 次/年」與「1 次/3 個月」這類寫法不同被誤判為異動
+  function _normFreq(s) {{
+    return String(s || '').replace(/(\\d+)\\s*次\\s*\\/\\s*(?:(\\d+)\\s*個月|年|月)/g, function(m, n, mon) {{
+      var per = /年$/.test(m) ? 1 : mon ? 12 / +mon : 12;
+      return '⟨' + (+n * per) + '/年⟩';
+    }});
+  }}
   function _dutyHealthHtml(list) {{
+    var today = _isoDaysAgo(0);
+    var cur = (list || []).filter(function(h) {{ return !(h.effective > today); }})[0];
     return (list || []).map(function(h) {{
-      var future = h.effective > _isoDaysAgo(0);
+      var future = h.effective > today;
+      var curLine = function(label) {{ var l = cur && cur.lines.find(function(x) {{ return x.label === label; }}); return l ? l.text : null; }};
+      var changed = function(l) {{ return future && cur && _normFreq(curLine(l.label)) !== _normFreq(l.text); }};
+      var altChanged = future && cur && _normFreq(cur.alt) !== _normFreq(h.alt);
+      var anyChange = future && cur && (h.lines.some(changed) || altChanged || h.lines.length !== cur.lines.length);
       return '<div class="duty-health' + (future ? ' is-preview' : '') + '"><div class="duty-health-head"><b>勞工健康服務人力配置</b>' +
-        (future ? '<span class="badge badge-red">' + h.effective + ' 施行（預覽）</span>' : '') + '<span class="duty-arts">' + _artLinks(h.law, h.arts) + '</span></div>' +
-        (future ? '<div class="duty-hint">依' + h.law + '修正條文（' + h.effective + ' 施行）試算，供提前規劃醫護人力；施行前仍適用現行規定。</div>' : '') +
-        '<dl class="duty-dl">' + h.lines.map(function(l) {{ return '<dt>' + l.label + '</dt><dd>' + l.text + '</dd>'; }}).join('') + '</dl>' +
-        (h.alt ? '<div class="duty-alt"><i class="ti ti-arrows-exchange" aria-hidden="true"></i>' + h.alt + '</div>' : '') + '</div>';
+        (future ? '<span class="badge badge-red">' + h.effective + ' 施行（預覽）</span>'
+                : '<span class="badge badge-green">現行' + (h.until ? '・適用至 ' + h.until : '') + '</span>') +
+        '<span class="duty-arts">' + _artLinks(h.law, h.arts) + '</span></div>' +
+        '<div class="duty-hint">' + _escHtml(h.version || '') + (future ? (cur ? (anyChange ? '：標「異動」者與現行規定不同' : '：試算結果與現行規定相同') : '') : '') + '</div>' +
+        '<dl class="duty-dl">' + h.lines.map(function(l) {{
+          var c = changed(l);
+          return '<dt>' + l.label + '</dt><dd' + (c ? ' class="is-changed"' : '') + '>' + l.text + (c ? ' <span class="badge badge-yellow">異動</span>' : '') + '</dd>';
+        }}).join('') + '</dl>' +
+        (h.alt ? '<div class="duty-alt' + (altChanged ? ' is-changed' : '') + '"><i data-ic="exchange" aria-hidden="true"></i>' + h.alt +
+          (altChanged ? ' <span class="badge badge-yellow">異動</span>' : '') + '</div>'
+               : (altChanged ? '<div class="duty-alt is-changed"><i data-ic="ban" aria-hidden="true"></i>不得改訂勞工健康管理方案（第 13 條適用條件變更） <span class="badge badge-yellow">異動</span></div>' : '')) +
+        '</div>';
     }}).join('');
   }}
 
@@ -3856,7 +4083,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     document.getElementById('dutyMfgBox').hidden = !(r && r.manufacturing);
     document.getElementById('dutyTotalLine').innerHTML = multi
       ? '全事業勞工總人數：<b>' + (r ? r.total : dutyState.branches.reduce(function(s, b) {{ return s + (+b.n || 0); }}, 0)) + '</b> 人（各據點加總）' : '';
-    if (!r) {{ box.innerHTML = '<div class="empty-state"><i class="ti ti-building-factory-2 icon" aria-hidden="true"></i><p>先在左側搜尋並選擇行業，或勾選特定工作場所。</p></div>'; return; }}
+    if (!r) {{ box.innerHTML = '<div class="empty-state"><i class="icon" data-ic="nav-duty" aria-hidden="true"></i><p>先在左側搜尋並選擇行業，或勾選特定工作場所。</p></div>'; return; }}
 
     var why = [];
     if (r.item) why.push(r.item.ref + '「' + r.item.item + '」');
@@ -3865,10 +4092,10 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     var html = '<div class="duty-class duty-class-' + r.cls + '"><div class="duty-class-label">事業分類' + (multi ? '（總機構層級依此分類）' : '') + '</div><div class="duty-class-name">' + CLS_LABEL[r.cls] +
       (r.construction ? '<span class="badge badge-gray">營造業</span>' : '') + '</div><div class="duty-class-why">依據：' + why.join('；') + '　' + _artLink(MGMT_LAW, '2') + '</div></div>';
     if (ATTACH_CHECK.changed && ATTACH_CHECK.changed.length)
-      html += '<div class="eff-notice"><i class="ti ti-alert-triangle" aria-hidden="true"></i><div><b>官方附表已更新，試算資料待核對</b><div>' +
+      html += '<div class="eff-notice"><i data-ic="penalty" aria-hidden="true"></i><div><b>官方附表已更新，試算資料待核對</b><div>' +
         ATTACH_CHECK.changed.map(function(c) {{ return c.law + c.table; }}).join('、') + '（' + ATTACH_CHECK.checked + ' 偵測），結果可能與現行附表不符。</div></div></div>';
     var mg = lawByName(MGMT_LAW);
-    if (mg && mg.effective) html += '<div class="eff-notice"><i class="ti ti-calendar-event" aria-hidden="true"></i><div><b>' + MGMT_LAW + '有修正將於 ' + mg.effective + ' 施行</b><div>以下依目前公布之最新條文試算（預覽）。</div></div></div>';
+    if (mg && mg.effective) html += '<div class="eff-notice"><i data-ic="upcoming" aria-hidden="true"></i><div><b>' + MGMT_LAW + '有修正將於 ' + mg.effective + ' 施行</b><div>以下依目前公布之最新條文試算（預覽）。</div></div></div>';
 
     if (!multi) {{
       if (!+dutyState.n) {{ box.innerHTML = html + '<div class="duty-hint">輸入勞工人數後即可試算應辦義務。</div>'; _bindDutyLinks(box); return; }}
@@ -3879,7 +4106,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       html += '<h3 class="duty-sec">各據點<small>依各自勞工人數辦理（第 6 條第 1 項）；點開查看完整義務</small></h3><div class="duty-branch-list">';
       r.branches.forEach(function(b) {{
         var u = b.unit, has = !!b.n;
-        var chip = function(on, label) {{ return '<span class="duty-chip' + (on ? ' on' : '') + '">' + (on ? '✓' : '—') + ' ' + label + '</span>'; }};
+        var chip = function(on, label) {{ return '<span class="duty-chip' + (on ? ' on' : '') + '">' + (on ? ic('check') : ic('duty-no')) + ' ' + label + '</span>'; }};
         html += '<details class="duty-branch-res"><summary>' +
           '<span class="duty-branch-name">' + _escHtml(b.name) + '</span><span class="duty-branch-n">' + (has ? b.n + ' 人' : '未填人數') + '</span>' + _clsBadge(b.cl.cls) +
           (b.own ? '<span class="duty-chip">另選行業：' + (b.cl.item ? b.cl.item.item : '其他') + '</span>' : '') +
@@ -3902,10 +4129,27 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   }}
 
   // ── 條文新舊對照
-  function lawChanges(r) {{ var d = LAW_DIFFS[r.name]; return (d && d.changes) || []; }}
+  // LAW_DIFFS 只有摘要（筆數）；完整對照在 law_diffs.json，需要時才載入
+  var LAW_DIFF_FULL = null, _diffWaiters = [], _diffLoading = false;
+  function ensureLawDiffs(cb) {{
+    if (LAW_DIFF_FULL) {{ if (cb) cb(true); return; }}
+    if (cb) _diffWaiters.push(cb);
+    if (_diffLoading) return;
+    _diffLoading = true;
+    var done = function(ok) {{ _diffLoading = false; var w = _diffWaiters; _diffWaiters = []; w.forEach(function(f) {{ f(ok); }}); }};
+    fetch('law_diffs.json').then(function(res) {{ if (!res.ok) throw new Error(res.status); return res.json(); }})
+      .then(function(d) {{ LAW_DIFF_FULL = d; done(true); }})
+      .catch(function() {{ done(false); }});
+  }}
+  var DIFF_LOAD_FAIL = '條文對照無法載入（直接開啟本機檔案時不支援，請由觀測站網址開啟）。';
+  function lawChanges(r) {{ var d = LAW_DIFF_FULL && LAW_DIFF_FULL[r.name]; return (d && d.changes) || []; }}
+  function lawDiffCount(r) {{ var d = LAW_DIFFS[r.name]; return d ? d.n : 0; }}
   function _chgCountChips(changes) {{
     var n = {{mod:0, add:0, del:0}};
     changes.forEach(function(c) {{ n[c.type]++; }});
+    return _chgCountChipsN(n);
+  }}
+  function _chgCountChipsN(n) {{
     var chips = [];
     if (n.mod) chips.push('<span class="chg-chip chg-modified">修正 ' + n.mod + ' 條</span>');
     if (n.add) chips.push('<span class="chg-chip chg-added">增訂 ' + n.add + ' 條</span>');
@@ -3914,8 +4158,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   }}
 
   function _chgSummary(r) {{
-    var ch = lawChanges(r);
-    if (ch.length) return _chgCountChips(ch);
+    var d = LAW_DIFFS[r.name];
+    if (d && d.n) return _chgCountChipsN(d.counts);
     var lr = r.latest_revision;
     if (!lr) return '';
     if (lr.is_full) return '<span class="chg-chip chg-modified">全文修正</span>';
@@ -3948,7 +4192,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       types.map(function(h) {{
         return '<button class="cat-btn' + (hazardFilter === h ? ' active' : '') + '" data-hazard="' + h + '">' + h + ' ' + cnt[h] + '</button>';
       }}).join('');
-    if (caseLawFilter) html += '<button class="cat-btn active" data-clearlaw="1">法規：' + caseLawFilter + ' ✕</button>';
+    if (caseLawFilter) html += '<button class="cat-btn active" data-clearlaw="1">法規：' + caseLawFilter + ' ' + ic('close') + '</button>';
     bar.innerHTML = html;
     bar.querySelectorAll('[data-hazard]').forEach(function(b) {{
       b.onclick = function() {{ hazardFilter = b.dataset.hazard; renderNews(); }};
@@ -4001,7 +4245,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       const msg = NEWS.length
         ? "沒有符合篩選條件的新聞。"
         : "目前尚無職安相關新聞資料。<br>可能是來源回應異常或 robots.txt 限制，請重新執行 osh_dashboard.py。";
-      list.innerHTML = '<div class="empty-state"><span class="icon">' + (NEWS.length ? "🔍" : "📭") + '</span><p>' + msg + '</p></div>';
+      list.innerHTML = '<div class="empty-state">' + ic(NEWS.length ? 'empty-search' : 'empty-inbox', 'icon') + '<p>' + msg + '</p></div>';
       return;
     }}
     list.innerHTML = "";
@@ -4012,13 +4256,13 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       el.dataset.id = id;
       const also = (item.also_in && item.also_in.length)
         ? '<div class="also">同時見於：' + item.also_in.join("、") + '</div>' : "";
-      const rlLabel = state.readLater[id] ? "📌 已加入" : "📌 稍後閱讀";
+      const rlLabel = ic('pin') + (state.readLater[id] ? " 已加入" : " 稍後閱讀");
       const rlCls = state.readLater[id] ? " on" : "";
       const srcTypeLabelMap = {{news:"新聞稿", notice:"公告", event:"活動", case:"職災案例"}};
       const srcTypeCls = "src-type-" + (item.source_type || "news");
       const srcTypeBadge = '<span class="src-type-badge ' + srcTypeCls + '">' + (srcTypeLabelMap[item.source_type] || "新聞稿") + '</span>';
       el.innerHTML =
-        '<div class="swipe-save-hint">★</div>' +
+        '<div class="swipe-save-hint">' + ic('star-on') + '</div>' +
         '<div class="row"><span class="src">' + item.org + ' · ' + item.source + srcTypeBadge + '</span><span class="date">' + item.date + '</span></div>' +
         '<h3 data-date="' + item.date + '"><a href="' + item.link + '" target="_blank" rel="noopener">' + hl(item.title) + '</a></h3>' +
         (item.source_type === 'case' && item.hazard ? '<div class="case-meta"><span class="badge badge-red">' + item.hazard + '</span>' +
@@ -4029,7 +4273,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         also +
         '<div class="actions" style="position:relative">' +
           '<button data-act="read">' + (state.read[id] ? "已讀" : "標為已讀") + '</button>' +
-          '<button data-act="star" class="' + (state.starred[id] ? "on" : "") + '">' + (state.starred[id] ? "★ 已收藏" : "☆ 收藏") + '</button>' +
+          '<button data-act="star" class="' + (state.starred[id] ? "on" : "") + '">' + (state.starred[id] ? ic('star-on') + " 已收藏" : ic('star') + " 收藏") + '</button>' +
           '<button data-act="rl" class="' + rlCls + '">' + rlLabel + '</button>' +
           '<button data-act="board">版板 ▾</button>' +
           '<button data-act="share">分享</button>' +
@@ -4110,7 +4354,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     state.boards.forEach(function(board) {{
       var inBoard = board.items.indexOf(id) >= 0;
       var bBtn = document.createElement('button');
-      bBtn.textContent = (inBoard ? '✓ ' : '') + board.name;
+      bBtn.innerHTML = inBoard ? ic('check') + ' ' : '';
+      bBtn.appendChild(document.createTextNode(board.name));
       bBtn.onclick = function() {{
         var idx = board.items.indexOf(id);
         if (idx >= 0) board.items.splice(idx, 1); else board.items.push(id);
@@ -4152,7 +4397,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
   function showNotifToast(count) {{
     var toast = document.getElementById('notif-toast');
-    toast.textContent = '🔔 有 ' + count + ' 則新動態，點此查看未讀';
+    toast.innerHTML = ic('bell') + ' 有 ' + count + ' 則新動態，點此查看未讀';
     toast.classList.add('show');
     toast.onclick = function() {{
       toast.classList.remove('show');
@@ -4186,7 +4431,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   }}
   function _setThemeIcon() {{
     var btn = document.getElementById("theme-toggle");
-    if (btn) btn.innerHTML = '<i class="ti ti-' + (_effectiveTheme() === "dark" ? "sun" : "moon") + '" aria-hidden="true"></i>';
+    if (btn) btn.innerHTML = ic(_effectiveTheme() === "dark" ? "theme-light" : "theme-dark");
   }}
   function toggleTheme() {{
     var next = _effectiveTheme() === "dark" ? "light" : "dark";
@@ -4285,7 +4530,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     }} else {{
       navigator.clipboard.writeText(item.link).then(function() {{
         var t = document.createElement("div");
-        t.textContent = "連結已複製 ✓";
+        t.innerHTML = ic('check') + " 連結已複製";
         t.style.cssText = "position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--white);padding:6px 14px;border-radius:6px;font-size:0.8125rem;z-index:9999";
         document.body.appendChild(t);
         setTimeout(function() {{ t.remove(); }}, 2000);
@@ -4300,18 +4545,19 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     if (!menu) return;
     var id = idOf(item);
     menu.innerHTML = "";
-    function addBtn(label, fn) {{
+    function addBtn(label, fn, key) {{
       var btn = document.createElement("button");
-      btn.textContent = label;
+      if (key) btn.innerHTML = ic(key) + ' ';
+      btn.appendChild(document.createTextNode(label));
       btn.onclick = function() {{ menu.style.display = "none"; fn(); }};
       menu.appendChild(btn);
     }}
     addBtn("分享", function() {{ shareItem(item); }});
-    addBtn(state.readLater[id] ? "📌 移除稍後閱讀" : "📌 加入稍後閱讀", function() {{
+    addBtn(state.readLater[id] ? "移除稍後閱讀" : "加入稍後閱讀", function() {{
       if (state.readLater[id]) delete state.readLater[id]; else state.readLater[id] = true;
       save(); renderNews();
     }});
-    addBtn(state.starred[id] ? "★ 取消收藏" : "☆ 收藏", function() {{
+    addBtn(state.starred[id] ? "取消收藏" : "收藏", function() {{
       state.starred[id] = !state.starred[id]; save(); renderNews();
     }});
     var sep = document.createElement("div"); sep.className = "ctx-sep"; menu.appendChild(sep);
@@ -4368,7 +4614,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
              r.date && r.date > state.lawLastSeen[r.name];
     }});
     if (updated.length) {{
-      var msg = '★ ' + updated.length + ' 筆收藏法規已更新：' + updated.map(function(r) {{ return r.name; }}).join('、');
+      var msg = updated.length + ' 筆收藏法規已更新：' + updated.map(function(r) {{ return r.name; }}).join('、');
       var toast = document.getElementById('notif-toast');
       toast.textContent = msg;
       toast.classList.add('show');
@@ -4416,7 +4662,6 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           var q = filterQ;
           var hit = r.name.includes(q) ||
                     (r.scope && r.scope.includes(q)) ||
-                    (r.search_text && r.search_text.includes(q)) ||
                     (r.cat && r.cat.includes(q));
           if (!hit) return;
         }}
@@ -4464,7 +4709,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       if (r.articles && r.articles.length) {{
         var delA = (r.deleted_articles && r.deleted_articles.length) ? r.deleted_articles : [];
         var penA = new Set((r.penalty_articles || []).map(function(pa) {{ return pa.no; }}));
-        var prevA = r.article_previews || {{}};
+        var prevA = artPreviews(r);
         h += '<div style="font-size:0.75rem;color:var(--ink-soft);margin-bottom:4px">' +
           r.articles.length + ' 條有效' + (delA.length ? '・' + delA.length + ' 條已刪除' : '') +
           (penA.size ? '・<span style="color:var(--danger)">' + penA.size + ' 罰則</span>' : '') + '</div>';
@@ -4540,7 +4785,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     if (q) {{
       if (q.length >= 2 && window.Fuse) {{
         if (!_fuseIndex) _fuseIndex = new Fuse(REGISTRY, {{
-          keys:[{{name:'name',weight:3}},{{name:'scope',weight:1.5}},{{name:'authority',weight:1}},{{name:'cat',weight:.8}},{{name:'search_text',weight:.5}}],
+          keys:[{{name:'name',weight:3}},{{name:'scope',weight:1.5}},{{name:'authority',weight:1}},{{name:'cat',weight:.8}}],
           includeScore:true, threshold:0.4, minMatchCharLength:2
         }});
         var hits = _fuseIndex.search(q, {{limit:200}});
@@ -4548,7 +4793,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         rows = hits.filter(h => nameSet.has(h.item.name)).map(h => h.item);
         fuseActive = true;
       }} else {{
-        rows = rows.filter(r => r.name.includes(q)||(r.scope&&r.scope.includes(q))||(r.note&&r.note.includes(q))||(r.authority&&r.authority.includes(q))||(r.search_text&&r.search_text.includes(q)));
+        rows = rows.filter(r => r.name.includes(q)||(r.scope&&r.scope.includes(q))||(r.note&&r.note.includes(q))||(r.authority&&r.authority.includes(q)));
       }}
       // 條文全文命中但名稱／摘要沒命中的法規，補在後面
       if (Object.keys(ftHits).length) {{
@@ -4621,9 +4866,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       const recent3m = isRecent3m(r.date) && !isNewLaw(r);
       const recent = isRecent(r.date) && !isNewLaw(r) && !recent3m;
       const isnew = isNewLaw(r);
-      const badge = isnew ? '<span class="badge badge-green">新訂</span>'
-                  : recent3m ? '<span class="badge badge-yellow">近 3 月修正</span>'
-                  : recent   ? '<span class="badge badge-gray">近 1 年修正</span>' : "";
+      const badge = isnew ? '<span class="badge badge-green">' + ic('new-law') + ' 新訂</span>'
+                  : recent3m ? '<span class="badge badge-yellow">' + ic('recent') + ' 近 3 月修正</span>'
+                  : recent   ? '<span class="badge badge-gray">' + ic('recent') + ' 近 1 年修正</span>' : "";
       const chgSum = (recent || recent3m) ? _chgSummary(r) : '';
       const dateText = r.date || "待確認";
       const dateCls = r.date ? "rdate" : "rdate unconfirmed";
@@ -4631,32 +4876,25 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       const starred = state.starredLaws[r.name];
       const hasUpdate = !!starred && state.lawLastSeen[r.name] && r.date && r.date > state.lawLastSeen[r.name];
       const isUnread = (isnew || recent || recent3m) && !state.readLaws[r.name];
-      const statusBadge = r.effective ? '<span class="badge badge-red" title="已修正公布，尚未施行">' + effLabel(r) + '</span>'
+      const statusBadge = r.effective ? '<span class="badge badge-red" title="已修正公布，尚未施行">' + ic('upcoming') + ' ' + effLabel(r) + '</span>'
                         : r.status === '廢止' ? '<span class="badge badge-gray">廢止</span>'
                         : r.status === '未生效' ? '<span class="badge badge-red">未生效</span>' : '';
       const detBadge = isDetectedRecent(r)
-        ? '<span class="badge badge-blue" title="官方修正發布 ' + (r.date || '') + '，觀測站於 ' + r.detected + ' 偵測到新版本">新偵測 ' + r.detected.slice(5).replace('-', '/') + '</span>' : '';
+        ? '<span class="badge badge-blue" title="官方修正發布 ' + (r.date || '') + '，觀測站於 ' + r.detected + ' 偵測到新版本">' + ic('detected') + ' 新偵測 ' + r.detected.slice(5).replace('-', '/') + '</span>' : '';
       const pend = pendingDrafts(r);
       const draftBadge = pend.length
-        ? '<span class="meta-item meta-match" title="尚未反映到現行條文的修正草案"><i class="ti ti-file-pencil" aria-hidden="true"></i>修正草案 ' + pend.length + ' 筆' + (pend.some(_draftOpen) ? '・預告中' : '') + '</span>' : '';
+        ? '<span class="meta-item meta-match" title="尚未反映到現行條文的修正草案"><i data-ic="draft" aria-hidden="true"></i>修正草案 ' + pend.length + ' 筆' + (pend.some(_draftOpen) ? '・預告中' : '') + '</span>' : '';
       // ③ 全文搜尋：標示透過條文內容命中的法規
       var artMatchBadge = '';
       if (q && !r.name.includes(q) && ftHits[r.name]) {{
         var fn = ftHits[r.name];
-        artMatchBadge = '<span class="meta-item meta-match"><i class="ti ti-text-scan-2" aria-hidden="true"></i>條文符合：第' +
+        artMatchBadge = '<span class="meta-item meta-match"><i data-ic="text-match" aria-hidden="true"></i>條文符合：第' +
           fn.slice(0,3).join('、') + (fn.length > 3 ? '…（共 ' + fn.length + ' 條）' : '') + '條</span>';
-      }} else if (q && !r.name.includes(q) && r.search_text && r.search_text.includes(q) && r.article_previews) {{
-        var matchedNos = (r.articles || []).filter(function(no) {{
-          return (r.article_previews[no] || '').includes(q);
-        }});
-        if (matchedNos.length)
-          artMatchBadge = '<span class="meta-item meta-match"><i class="ti ti-text-scan-2" aria-hidden="true"></i>條文符合：第' +
-            matchedNos.slice(0,3).join('、') + (matchedNos.length > 3 ? '…' : '') + '條</span>';
       }}
       var penBadge = (penaltyFilter && r.penalty_articles && r.penalty_articles.length > 0)
-        ? '<span class="meta-item meta-danger"><i class="ti ti-alert-triangle" aria-hidden="true"></i>罰則 ' + r.penalty_articles.length + ' 條</span>' : '';
+        ? '<span class="meta-item meta-danger"><i data-ic="penalty" aria-hidden="true"></i>罰則 ' + r.penalty_articles.length + ' 條</span>' : '';
       var inspBadge = INSPECTION_FOCUS.hasOwnProperty(r.name)
-        ? '<span class="meta-item meta-danger" title="勞動檢查常見缺失排名"><i class="ti ti-zoom-check" aria-hidden="true"></i>稽查重點 #' + INSPECTION_FOCUS[r.name].rank + '</span>' : '';
+        ? '<span class="meta-item meta-danger" title="勞動檢查常見缺失排名"><i data-ic="inspect" aria-hidden="true"></i>稽查重點 #' + INSPECTION_FOCUS[r.name].rank + '</span>' : '';
       // 風險評分點點（1~5 顆）
       (function() {{
         var rs = 0;
@@ -4680,7 +4918,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       }})();
       var metaLine = (chgSum ? '<span class="chg-summary">' + chgSum + '</span>' : '') + draftBadge + artMatchBadge + penBadge + inspBadge;
       return '<tr class="' + (isUnread ? 'law-unread' : '') + (hasUpdate ? ' law-updated' : '') + '">' +
-        '<td data-label="" class="star-cell"><button class="star-btn' + (starred ? ' on' : '') + '" data-law="' + r.name.replace(/"/g, '&quot;') + '" title="收藏" aria-label="收藏">' + (starred ? '★' : '☆') + '</button></td>' +
+        '<td data-label="" class="star-cell"><button class="star-btn' + (starred ? ' on' : '') + '" data-law="' + r.name.replace(/"/g, '&quot;') + '" title="收藏" aria-label="收藏">' + ic(starred ? 'star-on' : 'star') + '</button></td>' +
         '<td data-label="法規名稱" class="rname"><div class="rname-line">' + (isUnread ? '<span class="unread-dot" title="未讀"></span>' : '') + '<button class="rname-btn" data-idx="' + idx + '">' + r.name + '</button>' + badge + statusBadge + detBadge + (hasUpdate ? '<span class="badge badge-blue">收藏後已更新</span>' : '') + '</div>' +
           (metaLine ? '<div class="rmeta">' + metaLine + '</div>' : '') + '</td>' +
         '<td data-label="分類" class="rcat">' + (r.cat || '—') + '</td>' +
@@ -4689,7 +4927,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         '<td data-label="來源">' + (function(r){{
           var lbl = r.src_type==='guide' ? '指引' : '全文';
           var ttl = r.src_type==='xml' ? '全國法規資料庫（每日自動更新）' : r.src_type==='guide' ? 'OSHA 技術指引（手動維護）' : '手動維護';
-          return '<a href="'+r.source+'" target="_blank" rel="noopener" class="src-link" title="'+ttl+'">'+lbl+'<i class="ti ti-external-link" aria-hidden="true"></i></a>' +
+          return '<a href="'+r.source+'" target="_blank" rel="noopener" class="src-link" title="'+ttl+'">'+lbl+'<i data-ic="external" aria-hidden="true"></i></a>' +
             (r.src_type==='xml' ? '' : '<span class="src-note">' + (r.src_type==='guide' ? '指引' : '手動') + '</span>');
         }})(r) + '</td>' +
         '</tr>';
@@ -4731,7 +4969,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
   // 前 3 條預設展開，其餘收合
   function _diffSectionHtml(r) {{
-    var d = LAW_DIFFS[r.name], ch = d.changes;
+    var d = LAW_DIFFS[r.name] || {{}}, ch = lawChanges(r);
     var h = '<h3>修正條文對照（' + ch.length + ' 條）</h3>';
     h += '<div class="diff-head">前版 ' + _escHtml(d.prev_ver || '—') + ' → 現行 ' + (r.date || '') + (r.status === '未生效' ? '（尚未施行）' : '') + '</div>';
     h += '<div class="diff-counts">' + _chgCountChips(ch) + '</div>';
@@ -4771,16 +5009,16 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     var btn = document.getElementById('hist-btn');
     if (!btn) return;
     var body = document.getElementById('hist-body'), n = LAW_DIFFS[r.name].hist;
-    var label = '🕘 查看更早的修正（' + n + ' 次）';
+    var label = ic('history') + ' 查看更早的修正（' + n + ' 次）';
     btn.onclick = function() {{
-      if (body.dataset.open === '1') {{ body.innerHTML = ''; body.dataset.open = '0'; btn.textContent = label; return; }}
+      if (body.dataset.open === '1') {{ body.innerHTML = ''; body.dataset.open = '0'; btn.innerHTML = label; return; }}
       btn.disabled = true; btn.textContent = '載入中…';
       fetch('history/' + encodeURIComponent(r.pcode) + '.json')
         .then(function(res) {{ if (!res.ok) throw new Error(res.status); return res.json(); }})
         .then(function(d) {{ body.innerHTML = _histHtml(d); body.dataset.open = '1'; btn.textContent = '收合更早的修正'; btn.disabled = false; }})
         .catch(function() {{
           body.innerHTML = '<div class="diff-head">無法載入歷史版本資料（需由網站開啟，直接開啟本機檔案時不支援）。</div>';
-          btn.textContent = label; btn.disabled = false;
+          btn.innerHTML = label; btn.disabled = false;
         }});
     }};
   }}
@@ -4794,7 +5032,10 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     }};
   }}
 
+  var _drawerLaw = null;
   function openDrawer(r) {{
+    _drawerLaw = r;
+    if (!FT) ensureFulltext();
     try {{ history.replaceState(null, '', '#law=' + encodeURIComponent(lawKey(r))); }} catch (e) {{}}
     const pcode = r.pcode || "";
     const artBase = pcode ? "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=" + pcode + "&flno=" : "";
@@ -4803,16 +5044,16 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     // 標題 + 收藏按鈕
     document.getElementById("drawer-title").innerHTML =
       '<a href="' + r.source + '" target="_blank" rel="noopener">' + r.name + ' ↗</a>' +
-      '<button class="star-btn' + (isStar ? ' on' : '') + '" id="star-btn-drawer" title="收藏（修正時提示）">' + (isStar ? '★' : '☆') + '</button>';
+      '<button class="star-btn' + (isStar ? ' on' : '') + '" id="star-btn-drawer" title="收藏（修正時提示）" aria-label="收藏">' + ic(isStar ? 'star-on' : 'star') + '</button>';
     document.getElementById("star-btn-drawer").onclick = function() {{
       var on = toggleStarLaw(r.name);
-      this.classList.toggle('on', on); this.textContent = on ? '★' : '☆';
+      this.classList.toggle('on', on); this.innerHTML = ic(on ? 'star-on' : 'star');
     }};
 
     // 收藏法規的異動提示
     var noticeHtml = '';
     if (isStar && state.lawLastSeen[r.name] && r.date && r.date > state.lawLastSeen[r.name]) {{
-      noticeHtml = '<div class="sub-notice">⚠ 此法規自您上次查看後已於 ' + r.date + ' 修訂，請注意更新內容。</div>';
+      noticeHtml = '<div class="sub-notice">' + ic('warning') + ' 此法規自您上次查看後已於 ' + r.date + ' 修訂，請注意更新內容。</div>';
     }}
 
     // 主體 meta
@@ -4835,7 +5076,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     // 施行提醒
     if (r.effective) {{
       var effDays = daysUntil(r.effective);
-      html += '<div class="eff-notice"><i class="ti ti-calendar-event" aria-hidden="true"></i><div>' +
+      html += '<div class="eff-notice"><i data-ic="upcoming" aria-hidden="true"></i><div>' +
         '<b>本次修正將於 ' + r.effective + ' 施行' + (effDays > 0 ? '（剩 ' + effDays + ' 天）' : '') + '</b>' +
         '<div>' + (LAW_DIFFS[r.name] ? '下方「修正條文對照」即施行後的新規定，' : '') + '請在施行日前完成準備。</div></div></div>';
     }}
@@ -4843,7 +5084,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     // 附表提示
     if (r.has_table) {{
       html += '<div class="drawer-section"><div class="drawer-table-note">' +
-        '⚠ 本法規含附表／附件，請至全文頁面查看或下載。' +
+        ic('warning') + ' 本法規含附表／附件，請至全文頁面查看或下載。' +
         '</div></div>';
     }}
 
@@ -4856,20 +5097,21 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
     // 最新修正詳情
     var lr = r.latest_revision;
-    if (lawChanges(r).length) {{
-      html += '<div class="drawer-section diff-section" id="diff-wrap">' + _diffSectionHtml(r) + '</div>';
+    if (lawDiffCount(r)) {{
+      html += '<div class="drawer-section diff-section" id="diff-wrap">' + (LAW_DIFF_FULL ? _diffSectionHtml(r)
+        : '<h3>修正條文對照（' + lawDiffCount(r) + ' 條）</h3><div class="diff-head">載入中…</div>') + '</div>';
       if (LAW_DIFFS[r.name].hist) html += '<div class="drawer-section hist-section">' +
-        '<button type="button" class="art-copy-btn" id="hist-btn">🕘 查看更早的修正（' + LAW_DIFFS[r.name].hist + ' 次）</button>' +
+        '<button type="button" class="art-copy-btn" id="hist-btn">' + ic('history') + ' 查看更早的修正（' + LAW_DIFFS[r.name].hist + ' 次）</button>' +
         '<div id="hist-body"></div></div>';
     }} else if (lr && (lr.is_full || (lr.modified && lr.modified.length) || (lr.added && lr.added.length) || (lr.deleted && lr.deleted.length))) {{
       var lrDate = r.date || '';
       html += '<div class="drawer-section"><div class="latest-rev-block">';
       html += '<h4>最新修正' + (lrDate ? '　' + lrDate : '') + '</h4>';
       if (lr.is_full) {{
-        html += '<div class="latest-rev-row"><span class="rev-label chg-modified">✏ 全文</span><span class="rev-arts">全文修正</span></div>';
+        html += '<div class="latest-rev-row"><span class="rev-label chg-modified">' + ic('edit') + ' 全文</span><span class="rev-arts">全文修正</span></div>';
       }} else {{
         if (lr.modified && lr.modified.length) {{
-          html += '<div class="latest-rev-row"><span class="rev-label chg-modified">✏ 修正（' + lr.modified.length + '條）</span></div>';
+          html += '<div class="latest-rev-row"><span class="rev-label chg-modified">' + ic('edit') + ' 修正（' + lr.modified.length + '條）</span></div>';
           html += '<div class="rev-chips">';
           lr.modified.forEach(function(no) {{
             html += artBase
@@ -4879,7 +5121,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           html += '</div>';
         }}
         if (lr.added && lr.added.length) {{
-          html += '<div class="latest-rev-row"><span class="rev-label chg-added">➕ 增訂（' + lr.added.length + '條）</span></div>';
+          html += '<div class="latest-rev-row"><span class="rev-label chg-added">' + ic('added') + ' 增訂（' + lr.added.length + '條）</span></div>';
           html += '<div class="rev-chips">';
           lr.added.forEach(function(no) {{
             html += artBase
@@ -4889,7 +5131,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           html += '</div>';
         }}
         if (lr.deleted && lr.deleted.length) {{
-          html += '<div class="latest-rev-row"><span class="rev-label chg-deleted">✖ 刪除（' + lr.deleted.length + '條）</span></div>';
+          html += '<div class="latest-rev-row"><span class="rev-label chg-deleted">' + ic('deleted') + ' 刪除（' + lr.deleted.length + '條）</span></div>';
           html += '<div class="rev-chips">';
           lr.deleted.forEach(function(no) {{
             html += '<span class="art-chip art-chip-deleted">第'+no+'條</span>';
@@ -4940,7 +5182,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             html += '<span class="penalty-fine-label">罰鍰 ' + fineLabel + '</span>'
               + '<span class="penalty-fine-bar"><span class="penalty-fine-fill" style="width:' + pct + '%"></span></span>';
           }}
-          if (pa.criminal) html += '<span class="penalty-struct-tag pst-criminal">⚖ ' + pa.criminal + '</span>';
+          if (pa.criminal) html += '<span class="penalty-struct-tag pst-criminal">' + ic('criminal') + ' ' + pa.criminal + '</span>';
           if (pa.repeated) html += '<span class="penalty-struct-tag pst-repeat">↻ 按次處罰</span>';
           if (pa.liable && pa.liable.length)
             pa.liable.forEach(function(l) {{ html += '<span class="penalty-struct-tag pst-liable">' + l + '</span>'; }});
@@ -4957,11 +5199,11 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       html += '<div class="drawer-section"><h3>適用對象</h3>';
       html += '<div class="applicability-block">';
       if (appData.industries && appData.industries.length)
-        appData.industries.forEach(function(ind) {{ html += '<span class="app-tag app-industry">🏭 ' + ind + '</span>'; }});
+        appData.industries.forEach(function(ind) {{ html += '<span class="app-tag app-industry">' + ic('industry') + ' ' + ind + '</span>'; }});
       if (appData.min_workers != null)
-        html += '<span class="app-tag app-size">👥 ' + appData.min_workers + ' 人以上</span>';
+        html += '<span class="app-tag app-size">' + ic('people') + ' ' + appData.min_workers + ' 人以上</span>';
       if (appData.risk_class && appData.risk_class.length)
-        appData.risk_class.forEach(function(rc) {{ html += '<span class="app-tag app-risk">⚠ ' + rc + '</span>'; }});
+        appData.risk_class.forEach(function(rc) {{ html += '<span class="app-tag app-risk">' + ic('warning') + ' ' + rc + '</span>'; }});
       html += '</div>';
       if (appData.notes) html += '<div class="app-note">' + appData.notes + '</div>';
       html += '</div>';
@@ -5007,14 +5249,14 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       var delArts = (r.deleted_articles && r.deleted_articles.length) ? r.deleted_articles : [];
       var penaltySet = new Set((r.penalty_articles || []).map(function(pa) {{ return pa.no; }}));
       var addedSet  = new Set((r.latest_revision && r.latest_revision.added) ? r.latest_revision.added : []);
-      var previews = r.article_previews || {{}};
+      var previews = artPreviews(r);
       var cntLabel = r.articles.length + ' 條有效' + (delArts.length ? '（' + delArts.length + ' 條已刪除）' : '');
       html += '<div class="drawer-section">';
       html += '<h3>條文索引（共 ' + cntLabel + '）</h3>';
       // ④ 搜尋工具列
       html += '<div class="art-index-toolbar">';
       html += '<input class="art-search" id="art-srch" type="text" placeholder="搜尋條號或條文內容…" autocomplete="off">';
-      html += '<button class="art-copy-btn" id="art-ms-btn" title="切換多選模式後點擊條文可批次複製引用">☑ 多選</button>';
+      html += '<button class="art-copy-btn" id="art-ms-btn" title="切換多選模式後點擊條文可批次複製引用">' + ic('multi-select') + ' 多選</button>';
       html += '<button class="art-copy-btn" id="art-cp-btn" style="display:none">複製引用（<span id="art-sel-cnt">0</span>）</button>';
       html += '</div>';
       // ②③ chip 產生函式（用 data-prev 取代 title，手機也能展開預覽）
@@ -5056,7 +5298,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       }}
       // 條文預覽卡（點擊 chip 後顯示內容；手機友善）
       html += '<div class="art-preview-card" id="art-prev-card" style="display:none">' +
-        '<button class="apv-close" id="apv-close-btn">✕</button>' +
+        '<button class="apv-close icon-only" id="apv-close-btn" aria-label="關閉預覽">' + ic('close') + '</button>' +
         '<span class="apv-no" id="apv-no"></span>' +
         '<div class="apv-text" id="apv-text"></div>' +
         (artBase ? '<a class="apv-link" id="apv-link" href="#" target="_blank" rel="noopener">開啟全文頁面 ↗</a>' : '') +
@@ -5067,7 +5309,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     // 函釋查詢連結（連至勞動法令查詢系統）
     var interpUrl = 'https://laws.mol.gov.tw/FLAW/FLAWQRY01-1.aspx?kw=' + encodeURIComponent(r.name);
     html += '<div style="margin:6px 0 12px">' +
-      '<a href="' + interpUrl + '" target="_blank" rel="noopener" class="interp-link">📖 查詢函釋解釋令</a>' +
+      '<a href="' + interpUrl + '" target="_blank" rel="noopener" class="interp-link">' + ic('book') + ' 查詢函釋解釋令</a>' +
       '</div>';
 
     // 全文按鈕
@@ -5117,7 +5359,13 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     document.getElementById("drawer-body").innerHTML = html;
     var caseMore = document.getElementById('case-more');
     if (caseMore) caseMore.onclick = function() {{ closeDrawer(); showCasesForLaw(r.name); }};
-    _bindDiff(r);
+    if (LAW_DIFF_FULL) _bindDiff(r);
+    else if (lawDiffCount(r)) ensureLawDiffs(function(ok) {{
+      var w = document.getElementById('diff-wrap');
+      if (!w || _drawerLaw !== r) return;
+      if (ok) {{ w.innerHTML = _diffSectionHtml(r); _bindDiff(r); }}
+      else w.querySelector('.diff-head').textContent = DIFF_LOAD_FAIL;
+    }});
     _bindHist(r);
 
     // 綁定 checklist 事件（避免 onclick 字串的引號問題）
@@ -5251,7 +5499,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     document.getElementById("law-drawer").classList.toggle("expanded", on);
     var b = document.getElementById("drawer-expand");
     b.title = on ? "收合" : "展開"; b.setAttribute("aria-label", b.title);
-    b.innerHTML = '<i class="ti ti-arrows-' + (on ? 'minimize' : 'maximize') + '" aria-hidden="true"></i>';
+    b.innerHTML = ic(on ? 'collapse' : 'expand');
   }}
   function toggleDrawerExpand() {{
     var on = !document.getElementById("law-drawer").classList.contains("expanded");
@@ -5343,7 +5591,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         '<td data-label="名稱" class="rname"><div class="rname-line"><span>' + r.name + '</span>' + badge + '</div></td>' +
         '<td data-label="位階"><span class="tier-tag ' + r.tier + '">' + TIER_LABEL[r.tier] + '</span></td>' +
         '<td data-label="修正日期" class="rdate">' + (r.date || "待確認") + (r.note ? " (" + r.note + ")" : "") + '</td>' +
-        '<td data-label="來源"><a class="src-link" href="' + r.source + '" target="_blank" rel="noopener">查看<i class="ti ti-external-link" aria-hidden="true"></i></a></td>' +
+        '<td data-label="來源"><a class="src-link" href="' + r.source + '" target="_blank" rel="noopener">查看<i data-ic="external" aria-hidden="true"></i></a></td>' +
         '</tr>';
     }}).join("");
   }}
@@ -5371,7 +5619,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       }}).join("");
       card.innerHTML =
         '<div class="sc-head">' +
-          '<span class="sc-icon">' + s.icon + '</span>' +
+          ic(s.icon, 'sc-icon') +
           '<div class="sc-body">' +
             '<div class="sc-title-row">' +
               '<span class="sc-title">' + s.name + '</span>' +
@@ -5449,11 +5697,25 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   }});
   // ─── 完整條文全文（搜尋時才載入 fulltext.json）──────────────
   var FT = null, _ftState = '';
+  // 條文預覽（前 200 字）：從全文取，全文尚未載入時回傳空物件
+  function artPreviews(r) {{
+    var a = FT && FT[r.name], o = {{}};
+    if (a) Object.keys(a).forEach(function(k) {{ o[k] = a[k].slice(0, 200); }});
+    return o;
+  }}
+  function _fillDrawerPreviews() {{
+    if (!_drawerLaw) return;
+    var pv = artPreviews(_drawerLaw);
+    document.querySelectorAll('#drawer-body .art-chip[data-artno]').forEach(function(c) {{ if (pv[c.dataset.artno]) c.dataset.prev = pv[c.dataset.artno]; }});
+  }}
   function ensureFulltext() {{
     if (FT || _ftState) return;
     _ftState = 'loading';
     fetch('fulltext.json').then(function(res) {{ if (!res.ok) throw new Error(res.status); return res.json(); }})
-      .then(function(d) {{ FT = d; _ftState = 'ok'; renderRegistry(); }})
+      .then(function(d) {{
+        FT = d; _ftState = 'ok'; renderRegistry(); _fillDrawerPreviews();
+        if (document.getElementById('compare-modal').classList.contains('open')) renderCompare();
+      }})
       .catch(function() {{ _ftState = 'failed'; }});
   }}
 
@@ -5526,11 +5788,16 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   var _chgView = [];
   function renderChanges() {{
     saveUiPrefs();
+    if (!LAW_DIFF_FULL) {{
+      document.getElementById('changesList').innerHTML = '<div class="diff-head">載入條文異動資料中…</div>';
+      ensureLawDiffs(function(ok) {{ if (ok) renderChanges(); else document.getElementById('changesList').innerHTML = '<div class="diff-head">' + DIFF_LOAD_FAIL + '</div>'; }});
+      return;
+    }}
     var days = +document.getElementById('chgDays').value, cat = document.getElementById('chgCat').value;
     var q = document.getElementById('chgSearch').value.trim();
     var cutoff = _isoDaysAgo(days);
     var list = REGISTRY.filter(function(r) {{
-      return r.date && r.date >= cutoff && (cat === 'all' || r.cat === cat) && lawChanges(r).length;
+      return r.date && r.date >= cutoff && (cat === 'all' || r.cat === cat) && lawDiffCount(r);
     }}).map(function(r) {{
       var ch = lawChanges(r);
       if (q) ch = ch.filter(function(c) {{ return c.segs.map(function(s) {{ return s[1]; }}).join('').includes(q) || ('第' + c.no + '條').includes(q); }});
@@ -5664,7 +5931,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     if (!el) return;
     if (!window.d3) {{
       el.innerHTML = '<div style="padding:60px 40px;text-align:center;color:var(--ink-soft);line-height:2">'
-        + '<div style="font-size:2.25rem;margin-bottom:12px">🕸</div>'
+        + '<div style="font-size:2.25rem;margin-bottom:12px">' + ic('view-graph') + '</div>'
         + '<div style="font-weight:600;color:var(--ink);margin-bottom:6px">D3.js 圖形庫尚未載入</div>'
         + '<div style="font-size:0.8125rem">瀏覽器可能封鎖外部 CDN。<br>請嘗試關閉 Tracking Prevention 或改用 Chrome / Firefox。</div>'
         + '</div>';
@@ -5843,51 +6110,53 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
   // ─── 資料來源狀態面板 ──────────────────────────────────────────
   (function initDataStatus() {{
-    var failCount = SOURCE_STATUS.filter(function(s) {{ return !s.ok; }}).length;
+    var worst = HEALTH.some(function(h) {{ return h.status === 'fail'; }}) ? 'ds-fail'
+              : (HEALTH.some(function(h) {{ return h.status === 'warn'; }}) || (ATTACH_CHECK.changed || []).length) ? 'ds-warn' : 'ds-ok';
     var dot = document.getElementById('ds-indicator');
-    if (dot) {{
-      dot.className = 'data-status-dot ' + (failCount === 0 ? 'ds-ok' : failCount < SOURCE_STATUS.length / 2 ? 'ds-warn' : 'ds-fail');
-    }}
+    if (dot) dot.className = 'data-status-dot ' + worst;
   }})();
 
   function openDataStatus() {{
     var el = document.getElementById('ds-content');
     if (!el) return;
-    var html = '<div class="ds-section-hd">新聞來源</div>';
-    SOURCE_STATUS.forEach(function(s) {{
-      var dotCls = s.ok ? 'ds-ok' : 'ds-fail';
-      var label = s.ok ? '正常' : '失敗';
-      html += '<div class="ds-row">' +
-        '<span class="data-status-dot ' + dotCls + '"></span>' +
-        '<span class="ds-name">' + s.name + '<span style="font-size:0.6875rem;color:var(--ink-soft);margin-left:4px">(' + s.org + ')</span></span>' +
-        '<span class="ds-count">' + (s.ok ? s.count + ' 筆' : '取得失敗') + '</span>' +
-        '</div>';
+    // 資料來源：依種類分組，燈號＝綠（正常）／黃（最近失敗）／紅（超過天數沒成功）
+    var ST = {{ok: ['ds-ok', '正常'], warn: ['ds-warn', '最近失敗'], fail: ['ds-fail', '異常']}};
+    var row = function(status, name, mid, ts, tip, extra) {{
+      return '<div class="ds-row' + (extra ? ' ds-extra' : '') + '"' + (tip ? ' title="' + _escHtml(tip) + '"' : '') + '>' +
+        ic('status-' + status, 'ds-ic ds-ic-' + status) + '<span class="ds-name">' + name + '</span>' +
+        '<span class="ds-count">' + mid + '</span><span class="ds-ts">' + ts + '</span></div>';
+    }};
+    // 各種類的補充列：法規快取筆數、附表是否換檔（換檔＝官方修正附表，試算資料要人工核對）
+    var EXTRA = {{
+      law_xml: function() {{
+        if (!XML_CACHE_INFO || !XML_CACHE_INFO.exists) return row('warn', '法規 XML 快取', '尚無快取', '', '請執行 --fetch-xml', true);
+        var age = XML_CACHE_INFO.age_days || 0;
+        return row(age <= 7 ? 'ok' : 'warn', '法規 XML 快取（' + (XML_CACHE_INFO.count || 0) + ' 筆）',
+                   age <= 1 ? '最新' : age + ' 天前', XML_CACHE_INFO.ts || '', '', true);
+      }},
+      attachments: function() {{
+        if (!ATTACH_CHECK.checked) return row('warn', '附表版本比對', '尚未檢查', '', '由本機排程執行', true);
+        var ch = ATTACH_CHECK.changed || [];
+        if (ch.length) return row('fail', '附表已換檔，試算資料需人工核對：' + _escHtml(ch.map(function(c) {{ return c.law + c.table; }}).join('、')),
+                                  '已換檔', ATTACH_CHECK.checked, '', true);
+        return row(ATTACH_CHECK.error ? 'warn' : 'ok', ATTACH_CHECK.error ? '部分附表檢查失敗' : '與官方附表版本一致',
+                   ATTACH_CHECK.error ? '注意' : '一致', ATTACH_CHECK.checked, ATTACH_CHECK.error || '', true);
+      }}
+    }};
+    var html = '';
+    Object.keys(HEALTH_KINDS).forEach(function(kind) {{
+      var list = HEALTH.filter(function(h) {{ return h.kind === kind; }});
+      if (!list.length && !EXTRA[kind]) return;
+      html += '<div class="ds-section-hd">' + HEALTH_KINDS[kind] + '</div>';
+      list.forEach(function(h) {{
+        var tip = '最後嘗試 ' + (h.last_try || '—') + '；超過 ' + h.stale_days + ' 天沒成功會亮紅燈' + (h.error ? '；' + h.error : '');
+        html += row(h.status, _escHtml(h.name), h.status === 'ok' ? (h.count ? h.count + ' 筆' : ST.ok[1]) : ST[h.status][1],
+                    h.last_ok ? '成功 ' + h.last_ok.slice(5) : '從未成功', tip);
+      }});
+      if (EXTRA[kind]) html += EXTRA[kind]();
     }});
-    html += '<div class="ds-section-hd">法規資料庫</div>';
-    if (XML_CACHE_INFO && XML_CACHE_INFO.exists) {{
-      var ageDays = XML_CACHE_INFO.age_days || 0;
-      var ageCls = ageDays <= 1 ? 'ds-xml-fresh' : ageDays <= 7 ? 'ds-xml-old' : 'ds-xml-stale';
-      var ageLabel = ageDays <= 1 ? '最新' : ageDays + ' 天前';
-      html += '<div class="ds-xml-row">' +
-        '<span class="data-status-dot ds-ok"></span>' +
-        '<span style="flex:1">法規 XML 快取（' + (XML_CACHE_INFO.count || 0) + ' 筆）</span>' +
-        '<span class="ds-xml-age ' + ageCls + '">' + ageLabel + '</span>' +
-        '<span class="ds-ts" style="margin-left:6px">' + (XML_CACHE_INFO.ts || '') + '</span>' +
-        '</div>';
-    }} else {{
-      html += '<div class="ds-xml-row"><span class="data-status-dot ds-warn"></span><span>尚無法規快取，請執行 --fetch-xml</span></div>';
-    }}
-    html += '<div class="ds-section-hd">事業義務試算附表</div>';
-    if (!ATTACH_CHECK.checked) {{
-      html += '<div class="ds-xml-row"><span class="data-status-dot ds-warn"></span><span>尚未檢查（由本機排程執行）</span></div>';
-    }} else if (ATTACH_CHECK.changed && ATTACH_CHECK.changed.length) {{
-      html += '<div class="ds-xml-row"><span class="data-status-dot ds-fail"></span><span style="flex:1">附表已換檔，試算資料需人工核對：' +
-        ATTACH_CHECK.changed.map(function(c) {{ return c.law + c.table; }}).join('、') + '</span><span class="ds-ts">' + ATTACH_CHECK.checked + '</span></div>';
-    }} else {{
-      html += '<div class="ds-xml-row"><span class="data-status-dot ' + (ATTACH_CHECK.error ? 'ds-warn' : 'ds-ok') + '"></span><span style="flex:1">' +
-        (ATTACH_CHECK.error ? '部分附表檢查失敗：' + _escHtml(ATTACH_CHECK.error) : '與官方附表版本一致') + '</span><span class="ds-ts">' + ATTACH_CHECK.checked + '</span></div>';
-    }}
-    html += '<div style="margin-top:14px;font-size:0.75rem;color:var(--ink-soft)">資料於每次重新生成時更新。可於 GitHub Actions 手動觸發以取得最新資料。</div>';
+    if (!HEALTH.length) html += '<div class="ds-row">尚無監控資料（下次排程更新後出現）</div>';
+    html += '<div class="ds-foot">' + ic('info') + ' 滑鼠移到各列可看最後嘗試時間與錯誤原因；每次重新產生網頁時更新。</div>';
     el.innerHTML = html;
     document.getElementById('ds-modal').classList.add('open');
   }}
@@ -6030,10 +6299,10 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           '分類：' + d.cat,
           d.rank <= 10 ? '稽查排名：第 ' + d.rank + ' 名' : '（非稽查重點）',
           d.fine ? '最高罰鍰：' + d.fine + ' 萬元' : '罰鍰：未列明',
-          d.criminal ? '⚠️ 含刑事責任' : '',
+          d.criminal ? ic('criminal', 'tip-red') + ' 含刑事責任' : '',
           '條文數：' + d.artCount,
           '合規風險分數：' + d.score + ' / 100',
-          d.recent === 'recent3m' ? '🔴 近3月修正' : d.recent === 'recent' ? '🟡 近期修正' : ''
+          d.recent === 'recent3m' ? ic('recent', 'tip-red') + ' 近3月修正' : d.recent === 'recent' ? ic('recent', 'tip-yellow') + ' 近期修正' : ''
         ].filter(Boolean).join('<br>');
         tip.innerHTML = lines;
         tip.style.display = 'block';
@@ -6105,7 +6374,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         '分類：' + d.cat,
         d.rank <= 10 ? '稽查排名：第 ' + d.rank + ' 名' : '（非稽查重點）',
         d.fine ? '最高罰鍰：' + d.fine + ' 萬元' : '罰鍰：未列明',
-        d.criminal ? '⚠️ 含刑事責任' : '',
+        d.criminal ? ic('criminal', 'tip-red') + ' 含刑事責任' : '',
         '條文數：' + d.artCount,
         '合規風險分數：' + d.score + ' / 100'
       ].filter(Boolean).join('<br>');
@@ -6272,10 +6541,15 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 """
 
 
+# 頁面瘦身：這些欄位不內嵌進頁面（條文預覽與內容搜尋改用 fulltext.json）
+PAGE_OMIT_FIELDS = ("article_previews", "search_text")
+LAW_DIFFS_FILE = "law_diffs.json"
+
+
 def build_html(news: list[dict], registry: list[dict], directives: list[dict], output_path: Path,
                source_status: list[dict] | None = None, xml_cache_info: dict | None = None,
                law_diffs: dict | None = None, hist_counts: dict | None = None,
-               drafts: list | None = None, config: dict | None = None):
+               drafts: list | None = None, config: dict | None = None, health: list | None = None):
     from urllib.parse import quote as _urlq
     config = config or load_config()
     _base_urls = {"https://law.moj.gov.tw/", "https://law.moj.gov.tw"}
@@ -6289,6 +6563,13 @@ def build_html(news: list[dict], registry: list[dict], directives: list[dict], o
 
     from datetime import timedelta, timezone
     now = datetime.now(timezone(timedelta(hours=8)))  # GitHub Actions 主機是 UTC，頁首要顯示台灣時間
+    # 完整條文對照另存檔案（開抽屜或異動頁時才載入）；頁面只放每部法規的筆數摘要
+    diffs_full = {n: {"prev_ver": d.get("prev_ver", ""), "changes": d["changes"], "hist": (hist_counts or {}).get(n, 0)}
+                  for n, d in (law_diffs or {}).items() if d.get("changes")}
+    (output_path.parent / LAW_DIFFS_FILE).write_text(json.dumps(diffs_full, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    diff_summary = {n: {"prev_ver": v["prev_ver"], "hist": v["hist"], "n": len(v["changes"]),
+                        "counts": {k: sum(1 for c in v["changes"] if c["type"] == k) for k in ("mod", "add", "del")}}
+                    for n, v in diffs_full.items()}
     html = HTML_TEMPLATE.format(
         generated_at=now.strftime("%Y-%m-%d %H:%M"),
         generated_date=now.strftime("%Y-%m-%d"),
@@ -6296,13 +6577,15 @@ def build_html(news: list[dict], registry: list[dict], directives: list[dict], o
         registry_count=len(registry),
 
         news_json=json.dumps(news, ensure_ascii=False),
-        registry_json=json.dumps([_fix_source(r) for r in registry], ensure_ascii=False),
+        registry_json=json.dumps([{k: v for k, v in _fix_source(r).items() if k not in PAGE_OMIT_FIELDS} for r in registry],
+                                 ensure_ascii=False),
         directives_json=json.dumps([_fix_source(d) for d in directives], ensure_ascii=False),
         scenarios_json=json.dumps(QUICK_SCENARIOS, ensure_ascii=False),
         categories_json=json.dumps(CATEGORIES, ensure_ascii=False),
         checklists_json=json.dumps(CHECKLISTS, ensure_ascii=False),
         applicability_json=json.dumps(APPLICABILITY_DATA, ensure_ascii=False),
         inspection_focus_json=json.dumps(INSPECTION_FOCUS_LAWS, ensure_ascii=False),
+        icons_json=json.dumps(UI_ICONS, ensure_ascii=False),
         case_hazards_json=json.dumps([{"type": h["type"], "laws": h["laws"]} for h in CASE_HAZARDS], ensure_ascii=False),
         business_classes_json=json.dumps(BUSINESS_CLASSES, ensure_ascii=False),
         business_sites_json=json.dumps(BUSINESS_SITES, ensure_ascii=False),
@@ -6312,12 +6595,11 @@ def build_html(news: list[dict], registry: list[dict], directives: list[dict], o
         ui_config_json=json.dumps({k: config[k] for k in ("detect_days_options", "detect_days_default")}, ensure_ascii=False),
         cns_iso_json=json.dumps(CNS_ISO_MAP, ensure_ascii=False),
         source_status_json=json.dumps(source_status or [], ensure_ascii=False),
+        health_json=json.dumps(health if health is not None else health_status(config), ensure_ascii=False),
+        health_kinds_json=json.dumps(HEALTH_KIND_LABEL, ensure_ascii=False),
         xml_cache_json=json.dumps(xml_cache_info or {}, ensure_ascii=False),
         drafts_json=json.dumps(drafts or [], ensure_ascii=False, separators=(",", ":")),
-        law_diffs_json=json.dumps(
-            {n: {"prev_ver": d.get("prev_ver", ""), "changes": d["changes"], "hist": (hist_counts or {}).get(n, 0)}
-             for n, d in (law_diffs or {}).items() if d.get("changes")},
-            ensure_ascii=False, separators=(",", ":")),
+        law_diffs_json=json.dumps(diff_summary, ensure_ascii=False, separators=(",", ":")),
     )
     output_path.write_text(html, encoding="utf-8")
 
@@ -6494,6 +6776,37 @@ margin:0 auto;color:#1e293b;background:#f8fafc;padding:16px">
     return subject, html
 
 
+def send_health_alert(fails: list, config: dict) -> bool:
+    """資料來源異常通知（同一次異常只寄一次）。回傳是否寄出。"""
+    import smtplib
+    from email.mime.text import MIMEText
+    from html import escape as esc
+    smtp_user, smtp_pass = os.environ.get("SMTP_USER", ""), os.environ.get("SMTP_PASS", "")
+    notify_to = ", ".join(e.strip() for e in os.environ.get("NOTIFY_EMAIL", smtp_user).split(",") if e.strip())
+    if not smtp_user or not smtp_pass or not notify_to:
+        print("  來源異常通知：未設定 SMTP，略過。")
+        return False
+    rows = "".join(
+        f"<li style='margin-bottom:6px'><b>{esc(h['name'])}</b>（{esc(h['kind_label'])}）<br>"
+        f"<span style='color:#b91c1c'>最後成功：{esc(h.get('last_ok') or '從未成功')}，已超過 {h['stale_days']} 天</span>"
+        f"{'｜' + esc(h['error']) if h.get('error') else ''}</li>" for h in fails)
+    html = (f"<div style='font-family:sans-serif;max-width:620px'><h3 style='color:#b91c1c'>⚠ 資料來源異常（{len(fails)} 個）</h3>"
+            f"<ul>{rows}</ul><p style='color:#6b7280;font-size:12px'>可能原因：來源網站改版、網址失效，或本機排程未執行。"
+            f"恢復正常前不會重複通知。</p><p><a href='{esc(config['dashboard_url'])}'>開啟觀測站查看資料狀態</a></p></div>")
+    msg = MIMEText(html, "html", "utf-8")
+    msg["Subject"] = f"[職安法規觀測站] ⚠ 資料來源異常：{'、'.join(h['name'] for h in fails)[:60]}"
+    msg["From"] = f"職安法規觀測站 <{smtp_user}>"
+    msg["To"] = notify_to
+    try:
+        with smtplib.SMTP(os.environ.get("SMTP_HOST", "smtp.gmail.com"), int(os.environ.get("SMTP_PORT", "587"))) as s:
+            s.ehlo(); s.starttls(); s.login(smtp_user, smtp_pass); s.send_message(msg)
+        print(f"  來源異常通知已寄出：{len(fails)} 個來源。")
+        return True
+    except Exception as e:
+        print(f"  來源異常通知寄送失敗：{e}", file=sys.stderr)
+        return False
+
+
 def send_update_email(changed_laws: list, new_laws: list, news_items: list,
                       law_diffs: dict | None = None, new_drafts: list | None = None,
                       law_info: dict | None = None, config: dict | None = None) -> None:
@@ -6550,6 +6863,7 @@ def main():
     parser.add_argument("--news-only", action="store_true", help="跳過法規 XML 解析，只更新新聞")
     args = parser.parse_args()
     config = load_config(args.config)
+    apply_config(config)
     if args.detect_days:
         config["detect_days_default"] = args.detect_days
         if args.detect_days not in config["detect_days_options"]:
@@ -6562,6 +6876,8 @@ def main():
     for source in SOURCES:
         items = fetch_source(source, debug=args.debug)
         all_news.extend(items)
+        record_health("news:" + source["name"], source["name"], "news", len(items) > 0, len(items),
+                      "" if items else "未取得任何項目（網址失效或網站改版）")
         source_status.append({
             "name": source["name"], "org": source["org"],
             "type": source.get("source_type", "news"),
@@ -6591,7 +6907,9 @@ def main():
                 print("  ⚠ 事業義務試算依據的附表已換檔，需人工核對：" + "、".join(c["law"] + c["table"] for c in _attach["changed"]))
             for url, fname in LAW_XML_URLS:
                 dest = Path(fname)
-                if _download_law_xml(url, dest):
+                _ok = _download_law_xml(url, dest)
+                record_health("law_xml:" + fname, "全國法規資料庫 " + fname, "law_xml", _ok, 0, "" if _ok else "下載或解壓失敗")
+                if _ok:
                     any_ok = True
                     all_xml_records.extend(parse_law_xml(dest))
                 else:
@@ -6693,10 +7011,21 @@ def main():
     else:
         drafts, new_drafts = update_drafts()
 
+    save_health()
+    health = health_status(config)
     build_html(news, registry, STATIC_DIRECTIVES, args.output,
                source_status=source_status, xml_cache_info=xml_cache_info, law_diffs=law_diffs,
-               hist_counts=load_history_counts(args.output.parent / "history"), drafts=drafts, config=config)
+               hist_counts=load_history_counts(args.output.parent / "history"), drafts=drafts, config=config,
+               health=health)
     print(f"已產生 {args.output}，用瀏覽器打開即可查看。")
+
+    # 來源剛轉紅燈（且這次異常尚未通知過）：寄一封異常通知；恢復正常後 alerted 會被清掉
+    fresh_fails = [h for h in health if h["status"] == "fail" and not h.get("alerted")]
+    if args.fetch_xml and fresh_fails:
+        if send_health_alert(fresh_fails, config):
+            for h in fresh_fails:
+                _health[h["key"]]["alerted"] = True
+            save_health()
 
     if args.fetch_xml and (changed_laws or new_laws_detected or new_drafts):
         send_update_email(changed_laws, new_laws_detected, news, law_diffs, new_drafts,

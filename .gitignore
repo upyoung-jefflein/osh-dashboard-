@@ -4,3 +4,8 @@ law_data_cmd.xml
 law_data_act.xml
 daily_update.log*
 __pycache__/
+# 本機預覽輸出（-o osh_dashboard.html 時寫在專案根目錄）
+/osh_dashboard.html
+/law_diffs.json
+/fulltext.json
+/docs/_ui_test_page.html

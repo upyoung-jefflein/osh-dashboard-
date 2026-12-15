@@ -37,10 +37,16 @@ jobs:
       - name: 更新新聞並重建 Dashboard
         run: python osh_dashboard.py -o docs/index.html
 
+      # 測試失敗時整個 job 失敗、不提交，網站維持上一版（GitHub 會寄失敗通知）
+      - name: 自動測試（核心邏輯＋前端互動）
+        run: |
+          python tests/test_core.py
+          python tests/run_ui_tests.py docs/index.html
+
       - name: 提交並推送更新
         run: |
           commit_and_push() {
-            git add docs/index.html osh_news_archive.json
+            git add docs/index.html docs/law_diffs.json osh_news_archive.json osh_source_health.json
             if git diff --staged --quiet; then
               echo "無異動，略過 commit。"
               return 0
@@ -53,5 +59,7 @@ jobs:
             git fetch origin
             git reset --hard origin/main
             python osh_dashboard.py -o docs/index.html
+            python tests/test_core.py
+            python tests/run_ui_tests.py docs/index.html
             commit_and_push
           fi

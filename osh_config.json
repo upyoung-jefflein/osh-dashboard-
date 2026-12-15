@@ -1,7 +1,418 @@
 {
+  "_說明": {
+    "dashboard_url": "通知信中的觀測站網址",
+    "detect_days_options / detect_days_default": "法規總覽「近期偵測」可選的天數與預設天數",
+    "email_max_changed_laws / email_max_articles_per_law": "通知信最多詳列幾部異動法規、每部最多列幾條條文",
+    "health_stale_days": "資料來源超過幾天沒成功就亮紅燈（news 新聞、drafts 預告草案、law_xml 法規資料庫、attachments 附表檢查）",
+    "osh_keywords": "法規與新聞的職安關鍵字（名稱或標題含任一個才收錄）",
+    "exclude_status_keywords": "法規類別含這些字就排除（例如廢止）",
+    "osh_core_law_categories / osh_edge_law_categories": "法規收錄範圍：核心目整目收錄；周邊目需名稱含關鍵字",
+    "categories / category_rules": "法規分類清單與依名稱歸類的規則（由上而下取第一個符合的）",
+    "case_hazards": "職災案例災害類型：標題關鍵字與主要對應法規（laws 第一部為主要對應）",
+    "news_sources": "新聞來源（type：osha_list 列表頁、rss；source_type：news／notice／event／case）",
+    "news_archive_days": "動態存檔保留天數",
+    "new_law_notify_days": "快取中沒有的法規，最新異動日期在幾天內才當作新增法規寄通知",
+    "law_xml_urls": "全國法規資料庫 XML 下載網址與存檔名稱",
+    "draft_keywords / draft_source": "預告草案查詢關鍵字與平臺介面設定"
+  },
   "dashboard_url": "https://upyoung-jefflein.github.io/osh-dashboard-/",
-  "detect_days_options": [7, 14, 30, 60],
+  "detect_days_options": [
+    7,
+    14,
+    30,
+    60
+  ],
   "detect_days_default": 14,
   "email_max_changed_laws": 12,
-  "email_max_articles_per_law": 8
+  "email_max_articles_per_law": 8,
+  "health_stale_days": {
+    "news": 3,
+    "drafts": 7,
+    "law_xml": 4,
+    "attachments": 8
+  },
+  "osh_keywords": [
+    "職業安全衛生",
+    "職安法",
+    "職安署",
+    "職安卡",
+    "勞工安全衛生",
+    "職業災害",
+    "職業病",
+    "勞工健康",
+    "母性健康",
+    "勞動檢查",
+    "危險性工作場所",
+    "危險性機械",
+    "職場霸凌",
+    "缺氧症",
+    "有機溶劑中毒",
+    "鉛中毒",
+    "特定化學物質",
+    "粉塵危害",
+    "危害性化學品",
+    "營造安全衛生",
+    "高架作業",
+    "高溫作業",
+    "重體力勞動",
+    "精密作業",
+    "高壓氣體勞工",
+    "異常氣壓",
+    "碼頭裝卸",
+    "礦場安全",
+    "礦場職業衛生",
+    "船舶清艙",
+    "鍋爐及壓力容器",
+    "起重升降機具",
+    "作業環境監測",
+    "容許暴露標準",
+    "局限空間",
+    "熱危害",
+    "工程安全",
+    "作業安全",
+    "工安",
+    "職場健康",
+    "安全衛生管理",
+    "職災",
+    "風險評估",
+    "排氣裝置",
+    "防護具",
+    "安全訓練",
+    "勞動檢查機構",
+    "職場心理健康"
+  ],
+  "exclude_status_keywords": [
+    "廢止",
+    "停止適用"
+  ],
+  "osh_core_law_categories": [
+    "勞動部＞職業安全衛生目",
+    "勞動部＞勞動檢查目"
+  ],
+  "osh_edge_law_categories": [
+    "勞動部＞勞動保險目",
+    "經濟部＞地礦目"
+  ],
+  "categories": [
+    "管理制度",
+    "作業環境",
+    "職業衛生",
+    "化學品安全",
+    "機械設備",
+    "特殊作業",
+    "營造工程",
+    "職業災害"
+  ],
+  "category_rules": [
+    [
+      "職業災害",
+      [
+        "職業災害",
+        "職災",
+        "職業病",
+        "職業傷病",
+        "職能復健",
+        "失能",
+        "重建",
+        "重返職場"
+      ]
+    ],
+    [
+      "化學品安全",
+      [
+        "化學",
+        "有機溶劑",
+        "鉛中毒",
+        "特定化學物質",
+        "容許暴露",
+        "製程安全"
+      ]
+    ],
+    [
+      "營造工程",
+      [
+        "營造",
+        "工程"
+      ]
+    ],
+    [
+      "機械設備",
+      [
+        "機械",
+        "設備",
+        "鍋爐",
+        "壓力容器",
+        "起重",
+        "升降機",
+        "吊籠",
+        "機器人",
+        "產品",
+        "構造規格",
+        "驗證"
+      ]
+    ],
+    [
+      "特殊作業",
+      [
+        "礦場",
+        "碼頭",
+        "船舶",
+        "林場",
+        "高架",
+        "高溫",
+        "異常氣壓",
+        "缺氧",
+        "局限空間",
+        "高壓氣體",
+        "重體力",
+        "精密作業"
+      ]
+    ],
+    [
+      "職業衛生",
+      [
+        "健康",
+        "母性",
+        "妊娠",
+        "霸凌",
+        "粉塵",
+        "噪音",
+        "石綿",
+        "視機能",
+        "體格"
+      ]
+    ],
+    [
+      "作業環境",
+      [
+        "作業環境",
+        "設施規則",
+        "設施標準",
+        "標示"
+      ]
+    ],
+    [
+      "管理制度",
+      [
+        "管理",
+        "檢查",
+        "訓練",
+        "顧問",
+        "獎勵",
+        "補助",
+        "評核",
+        "施行細則",
+        "職業安全衛生法"
+      ]
+    ]
+  ],
+  "case_hazards": [
+    {
+      "type": "墜落滾落",
+      "words": [
+        "墜落",
+        "跌落",
+        "滾落",
+        "跌倒"
+      ],
+      "laws": [
+        "營造安全衛生設施標準",
+        "職業安全衛生設施規則",
+        "高架作業勞工保護措施標準"
+      ]
+    },
+    {
+      "type": "物體飛落",
+      "words": [
+        "飛落",
+        "落下",
+        "掉落"
+      ],
+      "laws": [
+        "營造安全衛生設施標準",
+        "起重升降機具安全規則",
+        "職業安全衛生設施規則"
+      ]
+    },
+    {
+      "type": "倒塌崩塌",
+      "words": [
+        "倒塌",
+        "崩塌",
+        "坍塌",
+        "倒崩"
+      ],
+      "laws": [
+        "營造安全衛生設施標準",
+        "職業安全衛生設施規則"
+      ]
+    },
+    {
+      "type": "被夾被捲",
+      "words": [
+        "被夾",
+        "被捲",
+        "捲入",
+        "夾擊"
+      ],
+      "laws": [
+        "職業安全衛生設施規則",
+        "機械設備器具安全標準"
+      ]
+    },
+    {
+      "type": "感電",
+      "words": [
+        "感電",
+        "觸電",
+        "電擊"
+      ],
+      "laws": [
+        "職業安全衛生設施規則"
+      ]
+    },
+    {
+      "type": "被撞交通",
+      "words": [
+        "被撞",
+        "撞擊",
+        "輾壓",
+        "交通事故",
+        "車禍"
+      ],
+      "laws": [
+        "職業安全衛生設施規則",
+        "起重升降機具安全規則"
+      ]
+    },
+    {
+      "type": "高溫熱危害",
+      "words": [
+        "高溫",
+        "中暑",
+        "熱危害",
+        "燙傷",
+        "灼傷"
+      ],
+      "laws": [
+        "高溫作業勞工作息時間標準",
+        "職業安全衛生設施規則"
+      ]
+    },
+    {
+      "type": "缺氧中毒",
+      "words": [
+        "缺氧",
+        "中毒",
+        "窒息",
+        "局限空間"
+      ],
+      "laws": [
+        "缺氧症預防規則",
+        "有機溶劑中毒預防規則",
+        "特定化學物質危害預防標準"
+      ]
+    },
+    {
+      "type": "火災爆炸",
+      "words": [
+        "火災",
+        "爆炸",
+        "燃燒"
+      ],
+      "laws": [
+        "職業安全衛生設施規則",
+        "危害性化學品標示及通識規則"
+      ]
+    }
+  ],
+  "news_sources": [
+    {
+      "name": "勞動部新聞稿",
+      "org": "勞動部",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/lpsimplelist?pageSize=40",
+      "type": "osha_list",
+      "source_type": "news"
+    },
+    {
+      "name": "職安署新聞稿",
+      "org": "勞動部職業安全衛生署",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/lpsimplelist?pageSize=40",
+      "type": "osha_list",
+      "source_type": "news"
+    },
+    {
+      "name": "職安署公布欄",
+      "org": "勞動部職業安全衛生署",
+      "url": "https://www.osha.gov.tw/48110/48417/48423/lpsimplelist?pageSize=40",
+      "type": "osha_list",
+      "source_type": "notice"
+    },
+    {
+      "name": "職安署活動訊息",
+      "org": "勞動部職業安全衛生署",
+      "url": "https://www.osha.gov.tw/48110/48417/48425/lpsimplelist?pageSize=40",
+      "type": "osha_list",
+      "source_type": "event"
+    },
+    {
+      "name": "勞動部公布欄",
+      "org": "勞動部",
+      "url": "https://www.mol.gov.tw/1607/1632/2665/lpsimplelist?pageSize=40",
+      "type": "osha_list",
+      "source_type": "notice"
+    },
+    {
+      "name": "職災案例宣導",
+      "org": "勞動部職業安全衛生署",
+      "url": "https://www.osha.gov.tw/48110/48417/48427/lpsimplelist?pageSize=40",
+      "type": "osha_list",
+      "source_type": "case"
+    }
+  ],
+  "news_archive_days": 365,
+  "new_law_notify_days": 30,
+  "law_xml_urls": [
+    [
+      "https://sendlaw.moj.gov.tw/PublicData/GetFile.ashx?DType=XML&AuData=CM",
+      "law_data_cmd.xml"
+    ],
+    [
+      "https://sendlaw.moj.gov.tw/PublicData/GetFile.ashx?DType=XML&AuData=CF",
+      "law_data_act.xml"
+    ]
+  ],
+  "draft_keywords": [
+    "職業安全衛生",
+    "職業災害",
+    "職業病",
+    "勞工健康",
+    "母性健康",
+    "勞動檢查",
+    "危險性機械",
+    "危險性工作場所",
+    "職場霸凌",
+    "危害性化學品",
+    "營造安全衛生",
+    "作業環境監測",
+    "工程安全",
+    "缺氧症",
+    "特定化學物質",
+    "勞工安全衛生",
+    "高壓氣體勞工",
+    "鍋爐及壓力容器",
+    "起重升降機具",
+    "勞動部職業安全衛生署"
+  ],
+  "draft_source": {
+    "endpoint": "https://join.gov.tw/policies/v2/data/list",
+    "detail_url": "https://join.gov.tw/policies/detail/{uid}",
+    "search_types": [
+      "nonfinish",
+      "history"
+    ],
+    "page_size": 50,
+    "max_pages": 4,
+    "notify_recent_days": 14
+  }
 }
