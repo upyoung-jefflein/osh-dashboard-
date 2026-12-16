@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>職安法規觀測站</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>{{include:style.css}}</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-brand">
+    <span class="logo-mark" aria-hidden="true"><i data-ic="brand"></i></span>
+    <h1>職安法規觀測站</h1>
+  </div>
+  <div class="topbar-meta" title="資料產生時間（台灣時間）">
+    <i data-ic="clock" aria-hidden="true"></i><span>更新 <b>{{generated_at}}</b></span>
+    <span class="sep" aria-hidden="true"></span><span><b>{{registry_count}}</b> 筆法規</span>
+    <span class="sep" aria-hidden="true"></span><span><b>{{news_count}}</b> 則動態</span>
+  </div>
+  <div class="topbar-right">
+    <button class="icon-btn" id="ds-btn" onclick="openDataStatus()" title="資料來源狀態">
+      <span class="data-status-dot ds-ok" id="ds-indicator"></span><span class="icon-btn-label">資料狀態</span>
+    </button>
+    <button class="icon-btn icon-only" id="theme-toggle" title="切換深色/淺色主題" aria-label="切換深色/淺色主題" onclick="toggleTheme()"><i data-ic="theme-dark" aria-hidden="true"></i></button>
+  </div>
+</header>
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <span class="logo-mark" aria-hidden="true"><i data-ic="brand"></i></span>
+    <span class="sidebar-logo-text"><b>職安法規觀測站</b><span>職業安全衛生法規查詢</span></span>
+  </div>
+  <div class="sidebar-nav">
+    <div class="sidebar-section-label">法規</div>
+    <button class="sidebar-btn active" data-tab="registry" title="現行法規總覽"><span class="snav-icon"><i data-ic="nav-registry" aria-hidden="true"></i></span><span class="snav-label">現行法規總覽</span></button>
+    <button class="sidebar-btn" data-tab="changes" title="異動與預告"><span class="snav-icon"><i data-ic="nav-changes" aria-hidden="true"></i></span><span class="snav-label">異動與預告</span></button>
+    <button class="sidebar-btn" data-tab="lookup" title="快速情境查詢"><span class="snav-icon"><i data-ic="nav-lookup" aria-hidden="true"></i></span><span class="snav-label">快速情境查詢</span></button>
+    <button class="sidebar-btn" data-tab="duty" title="事業義務試算"><span class="snav-icon"><i data-ic="nav-duty" aria-hidden="true"></i></span><span class="snav-label">事業義務試算</span></button>
+    <div class="sidebar-section-label">動態</div>
+    <button class="sidebar-btn" data-tab="news" title="最新動態"><span class="snav-icon"><i data-ic="nav-news" aria-hidden="true"></i></span><span class="snav-label">最新動態</span></button>
+  </div>
+  <div class="sidebar-footer"><i data-ic="device" aria-hidden="true"></i><span>收藏與讀取狀態<br>僅存於本機瀏覽器</span></div>
+</nav>
+<main class="main-area">
+<nav class="bottom-nav" id="bottomNav">
+  <button data-tab="registry" class="active"><i data-ic="nav-registry" aria-hidden="true"></i><span>法規</span></button>
+  <button data-tab="changes"><i data-ic="nav-changes" aria-hidden="true"></i><span>異動</span></button>
+  <button data-tab="lookup"><i data-ic="nav-lookup" aria-hidden="true"></i><span>情境</span></button>
+  <button data-tab="duty"><i data-ic="nav-duty" aria-hidden="true"></i><span>義務</span></button>
+  <button data-tab="news"><i data-ic="nav-news" aria-hidden="true"></i><span>動態</span></button>
+</nav>
+
+  <section class="tabpanel" id="tab-news">
+    <h2>最新動態</h2>
+    <details class="note"><summary><i data-ic="info"></i>勞動部與職安署的最新公告</summary><div>從勞動部及職業安全衛生署官方新聞稿擷取職安相關公告，自動去重後依日期排序。</div></details>
+    <input class="search" id="newsSearch" placeholder="搜尋標題關鍵字…">
+    <div class="controls">
+      <button data-filter="all">全部<span class="filter-badge" id="badge-all"></span></button>
+      <button data-filter="unread" class="active">未讀<span class="filter-badge" id="badge-unread"></span></button>
+      <button data-filter="starred">已收藏<span class="filter-badge" id="badge-starred"></span></button>
+      <button data-filter="readlater">稍後閱讀<span class="rl-badge" id="badge-rl"></span></button>
+    </div>
+    <div class="src-filters">
+      <span class="src-filter-label">來源類型：</span>
+      <button class="src-filter-btn active" data-srctype="news"><i data-ic="src-news"></i>新聞稿</button>
+      <button class="src-filter-btn active" data-srctype="notice"><i data-ic="src-notice"></i>公告</button>
+      <button class="src-filter-btn active" data-srctype="case"><i data-ic="src-case"></i>職災案例</button>
+      <button class="src-filter-btn" data-srctype="event"><i data-ic="src-event"></i>活動訊息</button>
+    </div>
+    <div class="hazard-bar" id="hazardBar"></div>
+    <div class="board-area" id="board-area" style="display:none">
+      <span style="font-size:0.75rem;color:var(--ink-soft)">版板：</span>
+      <div class="board-pills" id="board-pills"></div>
+    </div>
+    <div class="view-toggle">
+      <button id="vbtn-magazine" class="active"><i data-ic="view-summary"></i>摘要</button>
+      <button id="vbtn-list"><i data-ic="view-list"></i>列表</button>
+      <button id="vbtn-title"><i data-ic="view-title"></i>標題</button>
+      <div class="tool-btns">
+        <button class="tool-btn" onclick="document.getElementById('settings-modal').classList.add('open')" title="設定" aria-label="設定"><i data-ic="settings"></i></button>
+        <button class="kbd-hint-btn" onclick="document.getElementById('kbd-modal').classList.add('open')"><i data-ic="keyboard"></i>快捷鍵</button>
+      </div>
+    </div>
+    <div id="newsList"></div>
+  </section>
+
+  <section class="tabpanel active" id="tab-registry">
+    <h2>現行法規總覽</h2>
+    <details class="note"><summary><i data-ic="info"></i>職安法規一覽，點名稱看條文異動與罰則</summary><div>職業安全衛生母法及附屬法規命令。點法規名稱可查看條文異動與罰則；「待確認」表示尚未取得官方驗證日期，標籤說明見右側「圖例」。</div></details>
+    <div class="reg-toolbar">
+      <div class="input-wrap">
+        <i class="input-icon" data-ic="search" aria-hidden="true"></i>
+        <input id="lawSearch" placeholder="搜尋法規名稱或條文內容…" autocomplete="off" aria-label="搜尋法規">
+      </div>
+      <div class="view-btns seg" role="group" aria-label="檢視方式">
+        <button class="active" data-regview="table" title="表格"><i data-ic="view-table" aria-hidden="true"></i><span>表格</span></button>
+        <button data-regview="timeline" title="時間軸"><i data-ic="view-timeline" aria-hidden="true"></i><span>時間軸</span></button>
+        <button data-regview="graph" title="關係圖譜"><i data-ic="view-graph" aria-hidden="true"></i><span>圖譜</span></button>
+        <button data-regview="matrix" title="風險矩陣"><i data-ic="view-matrix" aria-hidden="true"></i><span>矩陣</span></button>
+        <button data-regview="penalty" title="罰則表"><i data-ic="view-penalty" aria-hidden="true"></i><span>罰則表</span></button>
+      </div>
+    </div>
+    <div class="cat-filters" id="catFilters"></div>
+    <div class="reg-bar">
+      <div class="reg-controls scroll-row" role="group" aria-label="篩選">
+        <button data-lawfilter="all" class="active">全部</button>
+        <button data-lawfilter="unread">未讀<span id="unread-law-count" class="unread-law-count"></span></button>
+        <button data-lawfilter="recent3m">近 3 月修正</button>
+        <button data-lawfilter="recent">近 1 年修正</button>
+        <button data-lawfilter="upcoming"><i data-ic="upcoming" aria-hidden="true"></i>即將施行<span id="upcoming-count" class="filter-badge"></span></button>
+        <button data-lawfilter="detected" title="依觀測站偵測到新版本的日期（官方公開資料常晚於修正發布日）"><i data-ic="detected" aria-hidden="true"></i>近期偵測<span id="detected-count" class="filter-badge"></span></button>
+        <label class="detect-days" id="detectDaysBox" hidden>近 <select id="detectDays" aria-label="偵測天數"></select> 天</label>
+        <button data-lawfilter="starred"><i data-ic="star" aria-hidden="true"></i>已收藏</button>
+        <span class="sep" aria-hidden="true"></span>
+        <button class="penalty-filter-btn" id="penaltyFilterBtn" onclick="togglePenaltyFilter()"><i data-ic="penalty" aria-hidden="true"></i>有罰則</button>
+        <button class="penalty-filter-btn" id="inspectFocusBtn" onclick="toggleInspectFilter()"><i data-ic="inspect" aria-hidden="true"></i>稽查重點</button>
+        <button id="markAllReadBtn" class="text-btn" onclick="markAllLawsRead()" style="display:none"><i data-ic="checks" aria-hidden="true"></i>全部標為已讀</button>
+      </div>
+      <div class="reg-bar-right">
+        <div class="seg seg-sm" role="group" aria-label="排序">
+          <span class="seg-label">排序</span>
+          <button data-sort="date" class="active">修正日期</button>
+          <button data-sort="cat">分類</button>
+          <button data-sort="name">名稱</button>
+        </div>
+        <div class="reg-tools">
+          <button class="icon-btn" onclick="openCompare()" title="法規並排對比"><i data-ic="compare" aria-hidden="true"></i><span class="icon-btn-label">對比</span></button>
+          <button class="icon-btn" onclick="switchTab('duty')" title="依事業分類試算應辦義務"><i data-ic="guide" aria-hidden="true"></i><span class="icon-btn-label">義務試算</span></button>
+          <button class="icon-btn" id="legend-toggle-btn" onclick="document.getElementById('legend-panel').classList.toggle('open');this.classList.toggle('active');saveUiPrefs()" title="圖例說明"><i data-ic="info" aria-hidden="true"></i><span class="icon-btn-label">圖例</span></button>
+        </div>
+      </div>
+    </div>
+    <div id="legend-panel">
+      <div class="legend-row">
+        <span class="legend-label">位階</span>
+        <span class="legend-item"><span class="tier-tag act">法律</span>由立法院制定</span>
+        <span class="legend-item"><span class="tier-tag reg">法規命令</span>部會發布規則/辦法/標準</span>
+        <span class="legend-item"><span class="tier-tag dir">行政規則</span>內部行政指令</span>
+        <span class="legend-item"><span class="tier-tag notice">公告</span>行政公告</span>
+        <span class="legend-item"><span class="tier-tag guide">技術指引</span>OSHA技術參考文件</span>
+      </div>
+      <div class="legend-row">
+        <span class="legend-label">修正狀態</span>
+        <span class="legend-item"><span class="badge badge-green">新訂</span>新制定法規</span>
+        <span class="legend-item"><span class="badge badge-yellow">近 3 月修正</span>近 3 個月內有修正</span>
+        <span class="legend-item"><span class="badge badge-gray">近 1 年修正</span>近 12 個月內有修正</span>
+        <span class="legend-item"><span class="badge badge-red">未生效</span>已修正但尚未施行</span>
+        <span class="legend-item"><span class="badge badge-blue">收藏後已更新</span>收藏後有新修正</span>
+      </div>
+      <div class="legend-row">
+        <span class="legend-label">條文異動</span>
+        <span class="legend-item"><span class="chg-chip chg-modified">修正</span><span class="chg-chip chg-added">增訂</span><span class="chg-chip chg-deleted">刪除</span>最近一次修正的條數</span>
+      </div>
+      <div class="legend-row">
+        <span class="legend-label">稽查</span>
+        <span class="legend-item"><span class="meta-item meta-danger"><i data-ic="inspect" aria-hidden="true"></i>稽查重點 #1</span>依職安署處分資料統計，數字為處分件數排名</span>
+      </div>
+      <div class="legend-row">
+        <span class="legend-label">合規風險</span>
+        <span class="legend-item"><span class="risk-dots risk-lvl-5"><span class="risk-dot on"></span><span class="risk-dot on"></span><span class="risk-dot on"></span><span class="risk-dot on"></span><span class="risk-dot on"></span></span>5 分：違反即可能停工/重罰</span>
+        <span class="legend-item"><span class="risk-dots risk-lvl-4"><span class="risk-dot on"></span><span class="risk-dot on"></span><span class="risk-dot on"></span><span class="risk-dot on"></span><span class="risk-dot off"></span></span>4 分：重大缺失</span>
+        <span class="legend-item"><span class="risk-dots risk-lvl-3"><span class="risk-dot on"></span><span class="risk-dot on"></span><span class="risk-dot on"></span><span class="risk-dot off"></span><span class="risk-dot off"></span></span>3 分：一般缺失</span>
+        <span class="legend-item"><span class="risk-dots risk-lvl-2"><span class="risk-dot on"></span><span class="risk-dot on"></span><span class="risk-dot off"></span><span class="risk-dot off"></span><span class="risk-dot off"></span></span>1–2 分：輕微</span>
+      </div>
+      <div class="legend-row">
+        <span class="legend-label">資料來源</span>
+        <span class="legend-item"><span class="src-link">全文<i data-ic="external" aria-hidden="true"></i></span>全國法規資料庫，每日自動更新</span>
+        <span class="legend-item"><span class="src-note" style="margin:0">手動</span>手動維護</span>
+        <span class="legend-item"><span class="src-note" style="margin:0">指引</span>OSHA 技術指引（手動）</span>
+      </div>
+      <div class="legend-row">
+        <span class="legend-label">條文標籤</span>
+        <span class="legend-item"><span class="art-chip art-chip-penalty">第X條</span>含罰則條文</span>
+        <span class="legend-item"><span class="art-chip art-chip-added">第X條</span>本次新增條文</span>
+        <span class="legend-item"><span class="art-chip">第X條</span>修正條文</span>
+      </div>
+    </div>
+    <div class="registry-meta" id="registryMeta"></div>
+    <div id="lawTimeline"></div>
+    <div id="lawGraph"></div>
+    <div id="riskMatrix"></div>
+    <div id="penaltyView" style="display:none"></div>
+    <div class="risk-matrix-tooltip" id="rmTooltip"></div>
+    <div class="table-scroll" id="mainTableScroll">
+      <table class="registry-table">
+        <thead><tr><th></th><th>法規名稱</th><th>分類</th><th>位階</th><th>最新修正日期</th><th>資料來源</th></tr></thead>
+        <tbody id="registryBody"></tbody>
+      </table>
+    </div>
+    <div class="reg-pager" id="registryPager"></div>
+    <h3>近期行政規則與公告</h3>
+    <p class="section-note" style="margin-top:-6px">非法規命令，但對職安執行實務有重要影響。</p>
+    <div class="table-scroll">
+      <table class="registry-table">
+        <thead><tr><th>名稱</th><th>位階</th><th>最新修正日期</th><th>資料來源</th></tr></thead>
+        <tbody id="directiveBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="tabpanel" id="tab-changes">
+    <h2>異動與預告</h2>
+    <div class="seg chg-modes" role="group" aria-label="異動類型">
+      <button data-chgmode="changes" class="active">已公布的條文異動</button>
+      <button data-chgmode="drafts">預告中的草案<span id="draftBadge" class="draft-badge"></span></button>
+    </div>
+    <div id="chgPaneChanges">
+      <details class="note"><summary><i data-ic="info"></i>近期條文異動，紅色為刪除、綠色為新增</summary><div>跨法規彙整近期被修正、增訂或刪除的條文，並以紅（刪除）、綠（新增）標出前後差異；點法規名稱展開條文，「開啟法規」可看完整內容與更早的修正。</div></details>
+      <div class="chg-controls">
+        <select id="chgDays">
+          <option value="30">近 30 天</option>
+          <option value="90" selected>近 90 天</option>
+          <option value="180">近 180 天</option>
+          <option value="365">近 1 年</option>
+        </select>
+        <select id="chgCat"><option value="all">全部分類</option></select>
+        <input id="chgSearch" placeholder="搜尋異動內容或條號…" autocomplete="off">
+      </div>
+      <div class="registry-meta" id="chgMeta"></div>
+      <div id="changesList"></div>
+    </div>
+    <div id="chgPaneDrafts" style="display:none">
+      <details class="note"><summary><i data-ic="info"></i>職安法規修正草案預告（每日更新）</summary><div>來自行政院「公共政策網路參與平臺」的職安相關法規預告（每日更新）。預告期間可對草案表達意見；法規正式公布後，會在這裡註明。</div></details>
+      <div class="chg-controls">
+        <select id="draftRange">
+          <option value="open">預告中（可表達意見）</option>
+          <option value="180">近 6 個月</option>
+          <option value="365" selected>近 1 年</option>
+          <option value="all">全部</option>
+        </select>
+      </div>
+      <div class="registry-meta" id="draftMeta"></div>
+      <div id="draftList"></div>
+    </div>
+  </section>
+
+  <section class="tabpanel" id="tab-duty">
+    <h2>事業義務試算</h2>
+    <details class="note"><summary><i data-ic="info"></i>判定事業分類並試算應辦義務（僅供參考）</summary><div>依《職業安全衛生管理辦法》第 2 條附表一判定事業分類，再依勞工人數試算管理單位、人員配置等義務。結果僅供參考，實際認定以轄區勞動檢查機構為準。</div></details>
+    <div class="duty-layout">
+      <form class="duty-form" id="dutyForm" autocomplete="off" onsubmit="return false">
+        <div class="duty-card">
+          <h3 class="duty-step"><span>1</span>事業分類</h3>
+          <label class="duty-label" for="dutyIndustry">行業</label>
+          <div class="input-wrap">
+            <i class="input-icon" data-ic="search" aria-hidden="true"></i>
+            <input id="dutyIndustry" class="duty-input" placeholder="例如：便利商店、餐廳、半導體、營造、銀行…">
+          </div>
+          <div class="duty-suggest" id="dutySuggest"></div>
+          <div class="duty-picked" id="dutyPicked"></div>
+          <details class="duty-sites">
+            <summary>特定工作場所（勾選任一項即提高為該類）</summary>
+            <div id="dutySites"></div>
+          </details>
+        </div>
+        <div class="duty-card">
+          <h3 class="duty-step"><span>2</span>規模</h3>
+          <div class="seg seg-sm duty-mode" role="group" aria-label="事業型態">
+            <button type="button" data-dmode="single">單一事業單位</button>
+            <button type="button" data-dmode="multi">總機構＋分部</button>
+          </div>
+          <div id="dutySingleBox">
+            <label class="duty-label" for="dutyWorkers">本事業單位勞工人數</label>
+            <input id="dutyWorkers" class="duty-input" type="number" min="1" inputmode="numeric" placeholder="人數">
+            <details class="note note-sm"><summary><i data-ic="info"></i>人數含承攬人勞工</summary><div>含承攬人、再承攬人之勞工及其他受指揮監督之人員，於同一期間、同一工作場所作業之總人數（管理辦法第 3-2 條）。</div></details>
+            <div id="dutyMfgBox" class="duty-sub" hidden>
+              <label class="duty-label" for="dutyMfgUnit">所屬從事製造之一級單位勞工人數（最大者）</label>
+              <input id="dutyMfgUnit" class="duty-input" type="number" min="0" inputmode="numeric">
+              <div class="duty-hint">第一類事業適用管理辦法第 3-1 條；沒有可留空。</div>
+            </div>
+          </div>
+          <div id="dutyMultiBox" hidden>
+            <details class="note note-sm"><summary><i data-ic="info"></i>各據點分別計算，總機構另依總人數</summary><div>各據點依自身勞工人數辦理（管理辦法第 6 條第 1 項）；總機構另依全事業總人數辦理（第 6 條第 2 項、第 3-2 條第 2 項）。總機構本身有作業勞工時，也列為一個據點。</div></details>
+            <div id="dutyBranches"></div>
+            <button type="button" class="icon-btn duty-add" id="dutyAddBranch"><i data-ic="plus" aria-hidden="true"></i><span>新增據點</span></button>
+            <div class="duty-total" id="dutyTotalLine"></div>
+          </div>
+        </div>
+        <div class="duty-card" id="dutyOtherCard">
+          <h3 class="duty-step"><span>3</span>其他條件</h3>
+          <label class="duty-check"><input type="checkbox" id="dutyPetro"> 有從事石油裂解之石化工業工作場所</label>
+          <label class="duty-check"><input type="checkbox" id="dutyChem"> 製造、處置或使用危害性化學品，數量達中央主管機關規定量以上</label>
+          <label class="duty-label" for="dutySpecial">從事特別危害健康作業之勞工人數</label>
+          <input id="dutySpecial" class="duty-input" type="number" min="0" inputmode="numeric" placeholder="0">
+          <div class="duty-hint">用於勞工健康服務試算（勞工健康保護規則附表一所列作業）。</div>
+          <label class="duty-check"><input type="checkbox" id="dutyDispersed"> 工作場所分布不同地區，或勞工不在雇主設施內提供勞務</label>
+        </div>
+      </form>
+      <div class="duty-result" id="dutyResult"></div>
+    </div>
+  </section>
+
+  <section class="tabpanel" id="tab-lookup">
+    <h2>快速情境查詢</h2>
+    <details class="note"><summary><i data-ic="info"></i>依作業情境找出相關法規</summary><div>依作業類型或管理情境快速定位相關法規。點擊情境卡片展開相關法規，再點選法規名稱即可在右側抽屜查看詳情。</div></details>
+    <input type="text" id="scenarioSearch" class="scenario-search" placeholder="搜尋情境名稱、說明或法規…">
+    <div class="scenario-grid" id="scenarioGrid"></div>
+  </section>
+
+
+  <footer>
+    <div class="footer-line"><i data-ic="clock" aria-hidden="true"></i>{{update_schedule}}・本頁產生於 {{generated_at}}</div>
+    <details class="note note-sm"><summary><i data-ic="info" aria-hidden="true"></i>日期與資料說明</summary><div>新聞日期為官方發布日，不代表法規正式生效日；法規內容以全國法規資料庫及官方原文為準，請點連結核實。</div></details>
+  </footer>
+</main>
+<div id="settings-modal" class="settings-modal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="settings-box">
+    <h3><i data-ic="settings"></i> 設定</h3>
+    <div class="settings-row">
+      <label>字體大小 <span id="font-size-label">14px</span></label>
+      <input type="range" id="font-size-range" min="12" max="20" value="14" step="1">
+      <div class="hint">調整全站文字大小</div>
+    </div>
+    <div class="settings-row">
+      <div class="toggle-row">
+        <span class="toggle-label">捲動自動標記已讀</span>
+        <label class="toggle-switch">
+          <input type="checkbox" id="auto-mark-toggle">
+          <span class="toggle-track"></span>
+        </label>
+      </div>
+    </div>
+    <div class="settings-row">
+      <label>靜音關鍵字</label>
+      <div class="mute-list" id="mute-list"></div>
+      <div class="mute-input-row">
+        <input type="text" id="mute-input" placeholder="輸入要屏蔽的關鍵字…">
+        <button onclick="addMuteKeyword()">新增</button>
+      </div>
+      <div class="hint">含有靜音關鍵字的新聞將不顯示</div>
+    </div>
+    <button onclick="document.getElementById('settings-modal').classList.remove('open')" style="padding:6px 16px;border:1px solid var(--border);background:transparent;cursor:pointer;border-radius:6px;font-size:0.8125rem">關閉</button>
+  </div>
+</div>
+<div id="clip-toast" class="toast-clip"></div>
+<div id="ctx-menu" class="ctx-menu" style="display:none"></div>
+<div id="ds-modal" class="ds-modal" onclick="if(event.target===this)closeDataStatus()">
+  <div class="ds-box">
+    <h3>資料來源狀態 <button class="icon-only" onclick="closeDataStatus()" aria-label="關閉" style="background:none;border:none;cursor:pointer;font-size:1.25rem;color:var(--ink-soft);padding:0 4px"><i data-ic="close"></i></button></h3>
+    <div id="ds-content"></div>
+  </div>
+</div>
+
+<div id="compare-modal" class="compare-modal" onclick="if(event.target===this)closeCompare()">
+  <div class="compare-box">
+    <div class="compare-header">
+      <h3><i data-ic="compare-title"></i> 法規並排對比</h3>
+      <button class="icon-only" onclick="closeCompare()" aria-label="關閉"><i data-ic="close"></i></button>
+    </div>
+    <div class="compare-selects">
+      <div class="compare-filter-wrap">
+        <input class="compare-filter-input" id="compare-filter-a" placeholder="搜尋法規 A…" autocomplete="off">
+        <select id="compare-sel-a" onchange="renderCompare()"><option value="">— 選擇法規 A —</option></select>
+      </div>
+      <div class="compare-filter-wrap">
+        <input class="compare-filter-input" id="compare-filter-b" placeholder="搜尋法規 B…" autocomplete="off">
+        <select id="compare-sel-b" onchange="renderCompare()"><option value="">— 選擇法規 B —</option></select>
+      </div>
+    </div>
+    <div class="compare-cols" id="compare-cols"></div>
+  </div>
+</div>
+
+<div id="kbd-modal" class="kbd-modal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="kbd-box">
+    <h3>鍵盤快捷鍵</h3>
+    <div class="kbd-row"><span><kbd>j</kbd> / <kbd>↓</kbd></span><span>下一篇</span></div>
+    <div class="kbd-row"><span><kbd>k</kbd> / <kbd>↑</kbd></span><span>上一篇</span></div>
+    <div class="kbd-row"><span><kbd>o</kbd> / <kbd>Enter</kbd></span><span>開啟文章</span></div>
+    <div class="kbd-row"><span><kbd>s</kbd></span><span>收藏 / 取消收藏</span></div>
+    <div class="kbd-row"><span><kbd>r</kbd></span><span>加入 / 移出稍後閱讀</span></div>
+    <div class="kbd-row"><span><kbd>S</kbd></span><span>分享文章</span></div>
+    <div class="kbd-row"><span><kbd>m</kbd></span><span>標記已讀</span></div>
+    <div class="kbd-row"><span><kbd>?</kbd></span><span>顯示此說明</span></div>
+    <div class="kbd-row"><span><kbd>Esc</kbd></span><span>關閉</span></div>
+    <button onclick="document.getElementById('kbd-modal').classList.remove('open')" style="margin-top:16px;padding:6px 16px;border:1px solid var(--border);background:transparent;cursor:pointer;border-radius:6px;">關閉</button>
+  </div>
+</div>
+<div id="notif-toast" class="notif-toast"></div>
+<div id="read-progress"></div>
+
+<div id="drawer-overlay" onclick="closeDrawer()"></div>
+<div id="law-drawer">
+  <div id="drawer-header">
+    <h2 id="drawer-title"></h2>
+    <button id="drawer-expand" class="icon-only" type="button" onclick="toggleDrawerExpand()" title="展開" aria-label="展開"><i data-ic="expand" aria-hidden="true"></i></button>
+    <button id="drawer-close" class="icon-only" onclick="closeDrawer()" title="關閉" aria-label="關閉"><i data-ic="close"></i></button>
+  </div>
+  <div id="drawer-body"></div>
+  <div class="drawer-footer-bar"><button onclick="closeDrawer()"><i data-ic="close"></i> 關閉</button></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/7.0.0/fuse.min.js"></script>
+<script>{{include:app.js}}</script>
+</body>
+</html>

@@ -1,0 +1,332 @@
+{
+  "_說明": [
+    "手動維護的法規清單（補 XML 沒有的資料，或 XML 抓不到時的備援）：name、tier 位階（act 法律／reg 法規命令／guide 技術指引）、cat 分類、date 修正日、source 來源、note 備註、authority 主管機關",
+    "技術指引（OSHA 行政指引，非正式法規命令，不在全國法規資料庫 XML 中）"
+  ],
+  "data": [
+    {
+      "name": "職業安全衛生法",
+      "tier": "act",
+      "cat": "管理制度",
+      "date": "2025-12-19",
+      "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001",
+      "note": "全國法規資料庫已驗證",
+      "authority": "勞動部"
+    },
+    {
+      "name": "職業安全衛生法施行細則",
+      "tier": "reg",
+      "cat": "管理制度",
+      "date": null,
+      "source": "https://law.moj.gov.tw/",
+      "note": null,
+      "authority": "勞動部職業安全衛生署"
+    },
+    {
+      "name": "職業安全衛生設施規則",
+      "tier": "reg",
+      "cat": "作業環境",
+      "date": "2026-06-30",
+      "source": "https://law.moj.gov.tw/",
+      "note": "全國法規資料庫鏡像尚顯示舊版，資料同步中",
+      "authority": "勞動部職業安全衛生署"
+    },
+    {
+      "name": "職業安全衛生管理辦法",
+      "tier": "reg",
+      "cat": "管理制度",
+      "date": "2026-06-30",
+      "source": "https://law.moj.gov.tw/",
+      "note": "修正條文已見流通，正式生效日待官方公告確認",
+      "authority": "勞動部職業安全衛生署"
+    },
+    {
+      "name": "職業安全衛生教育訓練規則",
+      "tier": "reg",
+      "cat": "管理制度",
+      "date": "2026-06-25",
+      "source": "https://law.moj.gov.tw/Eng/LawClass/LawAll.aspx",
+      "note": "附表一、附表二時數修正",
+      "authority": "勞動部職業安全衛生署"
+    },
+    {
+      "name": "勞工健康保護規則",
+      "tier": "reg",
+      "cat": "職業衛生",
+      "date": null,
+      "source": "https://law.moj.gov.tw/",
+      "note": null,
+      "authority": "勞動部"
+    },
+    {
+      "name": "女性勞工母性健康保護實施辦法",
+      "tier": "reg",
+      "cat": "職業衛生",
+      "date": null,
+      "source": "https://law.moj.gov.tw/",
+      "note": null,
+      "authority": "勞動部"
+    },
+    {
+      "name": "勞工作業環境監測實施辦法",
+      "tier": "reg",
+      "cat": "作業環境",
+      "date": null,
+      "source": "https://law.moj.gov.tw/",
+      "note": null,
+      "authority": "勞動部職業安全衛生署"
+    },
+    {
+      "name": "職業安全衛生標示設置準則",
+      "tier": "reg",
+      "cat": "作業環境",
+      "date": null,
+      "source": "https://law.moj.gov.tw/",
+      "note": null,
+      "authority": "勞動部職業安全衛生署"
+    },
+    {
+      "name": "妊娠與分娩後女性及未滿十八歲勞工禁止從事危險性或有害性工作認定標準",
+      "tier": "reg",
+      "cat": "職業衛生",
+      "date": "2025-11-20",
+      "source": "https://law.moj.gov.tw/",
+      "note": null,
+      "authority": "勞動部職業安全衛生署"
+    },
+    {
+      "name": "異常氣壓危害預防標準",
+      "tier": "reg",
+      "cat": "特殊作業",
+      "date": null,
+      "source": "https://law.moj.gov.tw/",
+      "note": null,
+      "authority": "勞動部職業安全衛生署"
+    },
+    {
+      "name": "高架作業勞工保護措施標準",
+      "tier": "reg",
+      "cat": "特殊作業",
+      "date": null,
+      "source": "https://law.moj.gov.tw/",
+      "note": null,
+      "authority": "勞動部職業安全衛生署"
+    },
+    {
+      "name": "高溫作業勞工作息時間標準",
+      "tier": "reg",
+      "cat": "特殊作業",
+      "date": null,
+      "source": "https://law.moj.gov.tw/",
+      "note": null,
+      "authority": "勞動部職業安全衛生署"
+    },
+    {
+      "name": "精密作業勞工視機能保護設施標準",
+      "tier": "reg",
+      "cat": "特殊作業",
+      "date": null,
+      "source": "https://law.moj.gov.tw/",
+      "note": null,
+      "authority": "勞動部職業安全衛生署"
+    },
+    {
+      "name": "重體力勞動作業勞工保護措施標準",
+      "tier": "reg",
+      "cat": "特殊作業",
+      "date": null,
+      "source": "https://law.moj.gov.tw/",
+      "note": null,
+      "authority": "勞動部職業安全衛生署"
+    },
+    {
+      "name": "高壓氣體勞工安全規則",
+      "tier": "reg",
+      "cat": "機械設備",
+      "date": null,
+      "source": "https://law.moj.gov.tw/",
+      "note": null,
+      "authority": "勞動部職業安全衛生署"
+    },
+    {
+      "name": "缺氧症預防規則",
+      "tier": "reg",
+      "cat": "特殊作業",
+      "date": null,
+      "source": "https://law.moj.gov.tw/",
+      "note": null,
+      "authority": "勞動部職業安全衛生署"
+    },
+    {
+      "name": "營造安全衛生設施標準",
+      "tier": "reg",
+      "cat": "營造工程",
+      "date": "2026-06-30",
+      "source": "https://law.moj.gov.tw/",
+      "note": null,
+      "authority": "勞動部職業安全衛生署"
+    },
+    {
+      "name": "工程安全設計及整體工程統合管理辦法",
+      "tier": "reg",
+      "cat": "營造工程",
+      "date": "2026-06-30",
+      "source": "https://law.moj.gov.tw/",
+      "note": "新訂定",
+      "authority": "勞動部職業安全衛生署"
+    },
+    {
+      "name": "林場安全衛生設施規則",
+      "tier": "reg",
+      "cat": "特殊作業",
+      "date": null,
+      "source": "https://law.moj.gov.tw/",
+      "note": null,
+      "authority": "勞動部職業安全衛生署"
+    },
+    {
+      "name": "碼頭裝卸安全衛生設施標準",
+      "tier": "reg",
+      "cat": "特殊作業",
+      "date": "2025-09-10",
+      "source": "https://law.moj.gov.tw/",
+      "note": null,
+      "authority": "勞動部職業安全衛生署"
+    },
+    {
+      "name": "礦場職業衛生設施標準",
+      "tier": "reg",
+      "cat": "特殊作業",
+      "date": null,
+      "source": "https://law.moj.gov.tw/",
+      "note": null,
+      "authority": "勞動部職業安全衛生署"
+    },
+    {
+      "name": "鍋爐及壓力容器安全規則",
+      "tier": "reg",
+      "cat": "機械設備",
+      "date": null,
+      "source": "https://law.moj.gov.tw/",
+      "note": null,
+      "authority": "勞動部職業安全衛生署"
+    },
+    {
+      "name": "起重升降機具安全規則",
+      "tier": "reg",
+      "cat": "機械設備",
+      "date": null,
+      "source": "https://law.moj.gov.tw/",
+      "note": null,
+      "authority": "勞動部職業安全衛生署"
+    },
+    {
+      "name": "危險性機械及設備安全檢查規則",
+      "tier": "reg",
+      "cat": "機械設備",
+      "date": null,
+      "source": "https://law.moj.gov.tw/",
+      "note": null,
+      "authority": "勞動部職業安全衛生署"
+    },
+    {
+      "name": "危害性化學品標示及通識規則",
+      "tier": "reg",
+      "cat": "化學品安全",
+      "date": null,
+      "source": "https://law.moj.gov.tw/",
+      "note": null,
+      "authority": "勞動部職業安全衛生署"
+    },
+    {
+      "name": "危害性化學品評估及分級管理辦法",
+      "tier": "reg",
+      "cat": "化學品安全",
+      "date": null,
+      "source": "https://law.moj.gov.tw/",
+      "note": null,
+      "authority": "勞動部職業安全衛生署"
+    },
+    {
+      "name": "特定化學物質危害預防標準",
+      "tier": "reg",
+      "cat": "化學品安全",
+      "date": null,
+      "source": "https://law.moj.gov.tw/",
+      "note": null,
+      "authority": "勞動部職業安全衛生署"
+    },
+    {
+      "name": "有機溶劑中毒預防規則",
+      "tier": "reg",
+      "cat": "化學品安全",
+      "date": null,
+      "source": "https://law.moj.gov.tw/",
+      "note": null,
+      "authority": "勞動部職業安全衛生署"
+    },
+    {
+      "name": "鉛中毒預防規則",
+      "tier": "reg",
+      "cat": "化學品安全",
+      "date": null,
+      "source": "https://law.moj.gov.tw/",
+      "note": null,
+      "authority": "勞動部職業安全衛生署"
+    },
+    {
+      "name": "粉塵危害預防標準",
+      "tier": "reg",
+      "cat": "化學品安全",
+      "date": null,
+      "source": "https://law.moj.gov.tw/",
+      "note": null,
+      "authority": "勞動部職業安全衛生署"
+    },
+    {
+      "name": "勞工作業場所容許暴露標準",
+      "tier": "reg",
+      "cat": "化學品安全",
+      "date": "2025-04-11",
+      "source": "https://law.moj.gov.tw/Eng/LawClass/LawAll.aspx",
+      "note": null,
+      "authority": "勞動部職業安全衛生署"
+    },
+    {
+      "name": "新化學物質登記管理辦法",
+      "tier": "reg",
+      "cat": "化學品安全",
+      "date": "2025-08-08",
+      "source": "https://law.moj.gov.tw/Eng/LawClass/LawAll.aspx",
+      "note": "新訂定",
+      "authority": "勞動部職業安全衛生署"
+    },
+    {
+      "name": "優先管理化學品之指定及運作管理辦法",
+      "tier": "reg",
+      "cat": "化學品安全",
+      "date": "2024-06-06",
+      "source": "https://law.moj.gov.tw/Eng/LawClass/LawAll.aspx",
+      "note": null,
+      "authority": "勞動部職業安全衛生署"
+    },
+    {
+      "name": "職業傷病診治醫療機構認可管理補助及職業傷病通報辦法",
+      "tier": "reg",
+      "cat": "職業災害",
+      "date": "2024-11-18",
+      "source": "https://law.moj.gov.tw/Eng/LawClass/LawAll.aspx",
+      "note": null,
+      "authority": "勞動部"
+    },
+    {
+      "name": "職業災害勞工職能復健專業機構認可管理及補助辦法",
+      "tier": "reg",
+      "cat": "職業災害",
+      "date": "2024-01-30",
+      "source": "https://law.moj.gov.tw/Eng/LawClass/LawAll.aspx",
+      "note": null,
+      "authority": "勞動部"
+    }
+  ]
+}

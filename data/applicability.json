@@ -1,0 +1,96 @@
+{
+  "_說明": [
+    "各法規的適用對象：industries＝適用行業、min_workers＝最低勞工人數、risk_class＝適用風險類別（空＝不限）、notes＝補充說明",
+    "鍵＝法規名稱（需與法規總覽名稱一致）"
+  ],
+  "data": {
+    "職業安全衛生法": {"industries": ["全行業"], "min_workers": 1, "risk_class": [], "notes": "適用所有事業單位（含承攬、派遣）；自營作業者另有規定"},
+    "職業安全衛生法施行細則": {"industries": ["全行業"], "min_workers": 1, "risk_class": [], "notes": "隨母法（職安法）一併適用"},
+    "職業安全衛生設施規則": {"industries": ["全行業"], "min_workers": 1, "risk_class": [], "notes": "一般作業場所安全設施通用標準"},
+    "職業安全衛生管理辦法": {
+      "industries": ["全行業"],
+      "min_workers": 1,
+      "risk_class": ["第一類事業", "第二類事業", "第三類事業"],
+      "notes": "人員配置依附表一、二分類；第一類（製造/營造）門檻最嚴"
+    },
+    "職業安全衛生教育訓練規則": {"industries": ["全行業"], "min_workers": 1, "risk_class": [], "notes": "特殊作業、管理人員時數依附表；115年6月25日新增丁種主管"},
+    "勞工健康保護規則": {"industries": ["全行業"], "min_workers": 50, "risk_class": [], "notes": "50人以上設健康服務人員或委託；特殊作業不受人數限制"},
+    "女性勞工母性健康保護實施辦法": {"industries": ["全行業"], "min_workers": 100, "risk_class": [], "notes": "100人以上強制；其他得自願辦理"},
+    "勞工作業環境監測實施辦法": {
+      "industries": ["製造業", "化學工業", "礦業", "營造業", "電子業"],
+      "min_workers": null,
+      "risk_class": ["甲種作業", "乙種作業"],
+      "notes": "有害物質暴露場所均適用，不設人數下限"
+    },
+    "職業安全衛生標示設置準則": {"industries": ["全行業"], "min_workers": 1, "risk_class": [], "notes": "危害場所皆須設置；配合危害通識規則使用"},
+    "妊娠與分娩後女性及未滿十八歲勞工禁止從事危險性或有害性工作認定標準": {"industries": ["全行業"], "min_workers": 1, "risk_class": [], "notes": "孕婦、產後一年、未滿18歲勞工，應進行工作適性評估"},
+    "異常氣壓危害預防標準": {"industries": ["營造業", "潛水業", "隧道工程"], "min_workers": null, "risk_class": [], "notes": "壓縮空氣作業（沉箱、潛水）或低壓環境"},
+    "高架作業勞工保護措施標準": {"industries": ["營造業", "電信業", "維修業", "製造業"], "min_workers": null, "risk_class": [], "notes": "離地面或樓板2公尺以上作業即適用"},
+    "高溫作業勞工作息時間標準": {
+      "industries": ["製造業", "營造業", "餐飲業", "農業"],
+      "min_workers": null,
+      "risk_class": [],
+      "notes": "WBGT≧25℃之作業環境；附表規定各溫度帶作息比例"
+    },
+    "精密作業勞工視機能保護設施標準": {"industries": ["電子業", "製造業", "印刷業"], "min_workers": null, "risk_class": [], "notes": "精密儀器操作、VDT作業超過一定時數"},
+    "重體力勞動作業勞工保護措施標準": {"industries": ["製造業", "倉儲業", "營造業"], "min_workers": null, "risk_class": [], "notes": "搬運物重超過規定標準之作業"},
+    "高壓氣體勞工安全規則": {
+      "industries": ["化學工業", "食品加工", "鋼鐵業", "醫療業"],
+      "min_workers": null,
+      "risk_class": [],
+      "notes": "製造、儲存、使用高壓氣體（依容量計）"
+    },
+    "缺氧症預防規則": {
+      "industries": ["營造業", "製造業", "污水處理", "食品業"],
+      "min_workers": null,
+      "risk_class": [],
+      "notes": "局限空間作業；密閉隧道、坑道、桶槽等"
+    },
+    "營造安全衛生設施標準": {"industries": ["營造業"], "min_workers": 1, "risk_class": ["甲種危險工作場所", "丙種危險工作場所"], "notes": "所有建築/土木/設備工程適用"},
+    "工程安全設計及整體工程統合管理辦法": {"industries": ["營造業"], "min_workers": null, "risk_class": ["甲種危險工作場所"], "notes": "115年新訂；適用一定規模以上工程專案"},
+    "林場安全衛生設施規則": {"industries": ["林業"], "min_workers": null, "risk_class": [], "notes": "林業作業專用"},
+    "船舶清艙解體職業安全規則": {"industries": ["航運業", "拆船業"], "min_workers": null, "risk_class": [], "notes": "船舶清艙、解體作業"},
+    "碼頭裝卸安全衛生設施標準": {"industries": ["倉儲業", "運輸業"], "min_workers": null, "risk_class": [], "notes": "港口碼頭裝卸作業"},
+    "礦場職業衛生設施標準": {"industries": ["礦業"], "min_workers": null, "risk_class": [], "notes": "礦場採掘作業專用"},
+    "鍋爐及壓力容器安全規則": {
+      "industries": ["製造業", "能源業", "化學工業", "食品業"],
+      "min_workers": null,
+      "risk_class": [],
+      "notes": "設置鍋爐（第一種/第二種）或壓力容器即適用"
+    },
+    "起重升降機具安全規則": {"industries": ["製造業", "營造業", "倉儲業", "港口業"], "min_workers": null, "risk_class": [], "notes": "起重機、升降機、人字臂起重桿等"},
+    "危險性機械及設備安全檢查規則": {"industries": ["製造業", "營造業", "能源業"], "min_workers": null, "risk_class": [], "notes": "鍋爐、壓力容器、起重機等危險性機械設備定期檢查"},
+    "危害性化學品標示及通識規則": {"industries": ["全行業"], "min_workers": 1, "risk_class": [], "notes": "使用危害性化學品即適用（GHS標示+SDS）"},
+    "危害性化學品評估及分級管理辦法": {"industries": ["全行業"], "min_workers": 5, "risk_class": [], "notes": "5人以上且使用危害化學品；依暴露及危害分級管理"},
+    "特定化學物質危害預防標準": {
+      "industries": ["化學工業", "製造業", "電子業", "皮革業"],
+      "min_workers": null,
+      "risk_class": [],
+      "notes": "甲類（致癌）/乙類/丙類/丁類特定化學物質"
+    },
+    "有機溶劑中毒預防規則": {
+      "industries": ["製造業", "印刷業", "乾洗業", "電子業", "皮革業"],
+      "min_workers": null,
+      "risk_class": [],
+      "notes": "第一種/第二種/第三種有機溶劑作業"
+    },
+    "鉛中毒預防規則": {
+      "industries": ["電池製造", "印刷業", "金屬冶煉", "電子業"],
+      "min_workers": null,
+      "risk_class": [],
+      "notes": "鉛或其化合物之製造/處置/使用/廢棄作業"
+    },
+    "粉塵危害預防標準": {
+      "industries": ["礦業", "營造業", "石材加工", "陶瓷業", "製藥業"],
+      "min_workers": null,
+      "risk_class": [],
+      "notes": "產生粉塵之特定作業，含矽肺病預防"
+    },
+    "勞工作業場所容許暴露標準": {"industries": ["全行業"], "min_workers": null, "risk_class": [], "notes": "配合作業環境監測使用；規定各化學物質PEL/STEL"},
+    "新化學物質登記管理辦法": {"industries": ["化學工業", "製造業"], "min_workers": null, "risk_class": [], "notes": "製造/輸入量≧100kg之新化學物質須登記"},
+    "優先管理化學品之指定及運作管理辦法": {"industries": ["化學工業", "製造業", "電子業"], "min_workers": null, "risk_class": [], "notes": "指定之優先管理化學品須申報運作情形"},
+    "職業災害預防及職業災害勞工重建補助辦法（111.03.31訂定）": {"industries": ["全行業"], "min_workers": 1, "risk_class": [], "notes": "職災勞工補助申請；含預防補助、職能復健"},
+    "職業傷病診治醫療機構認可管理補助及職業傷病通報辦法": {"industries": ["全行業"], "min_workers": 1, "risk_class": [], "notes": "職業傷病認定、醫療機構認可、職災通報義務"},
+    "職業災害勞工職能復健專業機構認可管理及補助辦法": {"industries": ["全行業"], "min_workers": 1, "risk_class": [], "notes": "職能復健機構認可標準與補助申請"}
+  }
+}

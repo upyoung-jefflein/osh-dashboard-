@@ -1,0 +1,49 @@
+{
+  "_說明": [
+    "手動維護的行政規則與計畫（全國法規資料庫 XML 不含者）：name 名稱、tier 位階（dir＝行政規則）、date 發布日、source 來源網址、note 備註"
+  ],
+  "data": [
+    {
+      "name": "勞動部補助授權勞動檢查機構督促事業單位遵守職業安全衛生法令計畫",
+      "tier": "dir",
+      "date": "2026-07-07",
+      "source": "https://law.moj.gov.tw/",
+      "note": null
+    },
+    {
+      "name": "適用職業安全衛生法部分規定之事業範圍",
+      "tier": "notice",
+      "date": "2026-07-01",
+      "source": "https://law.moj.gov.tw/",
+      "note": null
+    },
+    {
+      "name": "職業安全衛生法第24條第1項規定之其他特定機械之種類及應具之容量",
+      "tier": "notice",
+      "date": "2026-07-01",
+      "source": "https://law.moj.gov.tw/",
+      "note": null
+    },
+    {
+      "name": "勞動檢查機構執行職業安全衛生法第46條第2項講習實施要點",
+      "tier": "dir",
+      "date": "2026-07-01",
+      "source": "https://law.moj.gov.tw/",
+      "note": "訂定"
+    },
+    {
+      "name": "職業安全衛生管理系統績效審查及績效良好選拔作業要點",
+      "tier": "dir",
+      "date": "2026-07-01",
+      "source": "https://law.moj.gov.tw/",
+      "note": "修正並改名"
+    },
+    {
+      "name": "違反職業安全衛生法及勞動檢查法案件處理要點",
+      "tier": "dir",
+      "date": "2026-06-30",
+      "source": "https://law.moj.gov.tw/",
+      "note": null
+    }
+  ]
+}

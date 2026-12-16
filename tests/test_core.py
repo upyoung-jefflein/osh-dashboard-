@@ -93,14 +93,82 @@ check("健康服務：第13條條件以參數表達",
       osh.HEALTH_SERVICE_RULES[0]["art13_requires_no_special"] is False and osh.HEALTH_SERVICE_RULES[1]["art13_requires_no_special"] is True)
 
 # ── 圖示對照表：前端用到的代號都要在表裡
-src = (ROOT / "osh_dashboard.py").read_text(encoding="utf-8")
-a = src.index('HTML_TEMPLATE = """')
-tpl = src[a:src.index('"""', a + 20)]
+tpl = "".join(p.read_text(encoding="utf-8") for p in sorted(osh.TEMPLATE_DIR.iterdir()) if p.is_file())
 import re
 used = set(re.findall(r'data-ic="([a-z0-9-]+)"', tpl)) | {k for k in re.findall(r"ic\('([a-z0-9-]+)'", tpl) if not k.endswith("-")}
 missing = sorted(k for k in used if k not in osh.UI_ICONS)
 check("圖示：代號都在對照表", not missing, missing)
 check("圖示：介面不再使用 emoji", not re.findall("[\U0001F300-\U0001FAFF☀-➿⭐]", tpl))
+
+# ── 連線憑證：預設驗證憑證（只放寬嚴格檢查），strict 完整檢查，off 才不驗證
+import ssl
+def _ctx(mode):
+    osh.TLS_MODE = mode
+    s = osh.http()
+    pm = getattr(s.get_adapter("https://example.org/"), "poolmanager", None)
+    return s, pm.connection_pool_kw.get("ssl_context") if pm else None
+s, c = _ctx("relaxed")
+check("憑證：預設會驗證", s.verify is True and c.verify_mode == ssl.CERT_REQUIRED and c.check_hostname)
+check("憑證：預設只放寬嚴格檢查", not (c.verify_flags & getattr(ssl, "VERIFY_X509_STRICT", 0)))
+s, c = _ctx("strict")
+check("憑證：strict 完整檢查", s.verify is True and c.verify_mode == ssl.CERT_REQUIRED)
+s, c = _ctx("off")
+check("憑證：off 才不驗證", s.verify is False)
+s, c = _ctx("亂填")
+check("憑證：無效設定退回預設", s.verify is True and c is not None)
+osh.TLS_MODE = "relaxed"
+
+# ── 稽查統計：處分書條文寫法解析與計數規則
+_n = {"職業安全衛生法", "職業安全衛生設施規則", "營造安全衛生設施標準"}
+_al = osh.INSPECTION_SOURCE["law_aliases"]
+check("稽查統計：條號寫法統一", osh._norm_cite_art("11之1") == "11-1" and osh._norm_cite_art("128", "1") == "128-1"
+      and osh._norm_cite_art("016") == "16" and osh._norm_cite_art("１１－１") == "11-1")
+check("稽查統計：法規名稱正規化", osh._norm_cite_law("營造安全衛生設施標", "", _n, _al) == "營造安全衛生設施標準"
+      and osh._norm_cite_law("同規則", "職業安全衛生設施規則", _n, _al) == "職業安全衛生設施規則"
+      and osh._norm_cite_law("項暨職業安全衛生法", "", _n, _al) == "職業安全衛生法"
+      and osh._norm_cite_law("職安法", "", _n, _al) == "職業安全衛生法")
+_rows = [
+    {"處分日期": "20250105", "違法法規法條": "營造安全衛生設施標準第19條第1項暨職業安全衛生法第6條第1項", "違反法規內容": "未設置護欄。"},
+    {"處分日期": "20250106", "違法法規法條": "營造安全衛生設施標準第19條暨職業安全衛生法第6條", "違反法規內容": "未設置護欄"},
+    {"處分日期": "20250107", "違法法規法條": "職業安全衛生法第27條第1項", "違反法規內容": "未採取連繫與調整"},
+    {"處分日期": "20250108", "違法法規法條": "職業安全衛生設施規則第128條之1第7款暨同規則第116條", "違反法規內容": "x"},
+    {"處分日期": "20240101", "違法法規法條": "職業安全衛生法第37條", "違反法規內容": "y"},
+]
+_st = osh.compute_inspection_stats(_rows, _n, {**osh.INSPECTION_SOURCE, "violation_min_cases": 2}, 2025)
+_L = _st["laws"]
+check("稽查統計：只算指定年度", _st["cases"] == 4, _st["cases"])
+check("稽查統計：職安法第6條為處罰依據不計入", _L["營造安全衛生設施標準"]["cases"] == 2 and _L["職業安全衛生法"]["articles"] == [["27", 1]], _L)
+check("稽查統計：依案件數排名", _L["營造安全衛生設施標準"]["rank"] == 1)
+check("稽查統計：同規則與「條之1」", dict(map(tuple, _L["職業安全衛生設施規則"]["articles"])) == {"128-1": 1, "116": 1})
+check("稽查統計：常見缺失取最常見寫法且達門檻",
+      _L["營造安全衛生設施標準"]["violations"] == [{"art": "19", "text": "未設置護欄", "cases": 2}] and _L["職業安全衛生法"]["violations"] == [])
+_f = osh.inspection_focus(_st)
+check("稽查統計：網頁資料格式", _f["營造安全衛生設施標準"]["focus_articles"] == ["19"] and _f["營造安全衛生設施標準"]["article_cases"] == {"19": 2})
+
+# ── 物件型設定逐欄合併：設定檔只寫部分欄位時，其餘用預設值
+osh.apply_config({"draft_source": {"page_size": 10}})
+check("設定：物件型設定逐欄合併", osh.DRAFT_SOURCE["page_size"] == 10 and osh.DRAFT_SOURCE["endpoint"].startswith("https://"))
+osh.apply_config(osh.load_config())
+
+# ── 資料表引用的法規名稱都要存在於法規總覽（避免改名或刪除後連結失效）
+_xml = json.loads((ROOT / "osh_xml_records.json").read_text(encoding="utf-8"))
+_names = {r["name"] for r in osh.STATIC_REGISTRY} | {r["name"] for r in _xml}
+_refs = {"情境": [l for s in osh.QUICK_SCENARIOS for l in s["laws"]], "適用對象": list(osh.APPLICABILITY_DATA),
+         "稽核清單": list(osh.CHECKLISTS), "稽查重點": list(osh._read_json(osh.INSPECTION_CACHE).get("laws", {})),"標準對照": list(osh.CNS_ISO_MAP),
+         "職災類型": [l for h in osh.CASE_HAZARDS for l in h.get("laws", [])]}
+for _k, _v in _refs.items():
+    _miss = sorted(set(_v) - _names)
+    check(f"法規名稱：{_k}引用的法規都存在", not _miss, _miss)
+
+# ── 資料表：每個 data/*.json 都要有說明與內容
+for p in sorted(osh.DATA_DIR.glob("*.json")):
+    d = json.loads(p.read_text(encoding="utf-8"))
+    check(f"資料表：{p.name} 有說明與內容", d.get("_說明") and d.get("data"))
+try:
+    osh.render_template()
+    check("範本：缺資料時明確報錯", False)
+except KeyError as e:
+    check("範本：缺資料時明確報錯", "registry_json" in str(e), str(e))
 
 print(f"後端測試：通過 {passed} 項，失敗 {len(failed)} 項")
 for f in failed:

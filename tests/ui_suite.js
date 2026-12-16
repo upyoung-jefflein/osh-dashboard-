@@ -100,6 +100,20 @@
     check('直達網址：用網址開法規', byHash && document.getElementById('drawer-title').textContent.indexOf('職業安全衛生法') === 0);
     closeDrawer();
 
+    // ── 稽查重點：依官方處分資料統計，標示年度、件數與出處
+    var insName = Object.keys(INSPECTION_FOCUS).find(function (n) { return INSPECTION_FOCUS[n].rank === 1; });
+    check('稽查重點：有統計資料', !!insName && INSPECTION_META.year > 2000 && INSPECTION_META.cases > 0, JSON.stringify(INSPECTION_META));
+    var insLaw = insName && REGISTRY.find(function (x) { return x.name === insName; });
+    if (insLaw) {
+      openDrawer(insLaw);
+      var ir = document.querySelector('#drawer-body .inspect-rank');
+      check('稽查重點：抽屜顯示年度與件數', !!ir && ir.textContent.indexOf(INSPECTION_META.year + ' 年處分件數第 1 名') === 0, ir && ir.textContent);
+      check('稽查重點：抽屜有資料來源', !!document.querySelector('#drawer-body details.note a[href*="data.gov.tw"]'));
+      closeDrawer();
+    }
+    var ft = document.querySelector('footer .footer-line');
+    check('頁尾：顯示自動更新頻率', !!ft && ft.textContent.indexOf('自動更新') >= 0 && document.querySelector('footer').textContent.indexOf('不會自動更新') < 0);
+
     // ── 異動與預告（需完整條文對照）、其他分頁
     switchTab('changes');
     var chg = await until(function () { var t = document.getElementById('changesList').textContent; return t && t.indexOf('載入') < 0; });

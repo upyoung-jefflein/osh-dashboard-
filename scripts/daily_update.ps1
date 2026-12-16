@@ -20,7 +20,7 @@ foreach ($name in 'SMTP_USER', 'SMTP_PASS', 'NOTIFY_EMAIL') {
 # 網頁輸出（測試通過才更新）與資料狀態（一律保存，否則隔天會重複偵測、重複寄信）
 $pageFiles  = 'docs/index.html', 'docs/law_diffs.json', 'docs/history', 'docs/fulltext.json'
 $stateFiles = 'osh_drafts.json', 'osh_xml_records.json', 'osh_law_diffs.json', 'osh_law_snapshots.json',
-              'osh_news_archive.json', 'osh_attachment_check.json', 'osh_source_health.json'
+              'osh_news_archive.json', 'osh_attachment_check.json', 'osh_source_health.json', 'osh_inspection_stats.json'
 
 Set-Location $repo
 $ok = $false

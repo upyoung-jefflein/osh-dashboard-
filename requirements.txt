@@ -1,2 +1,2 @@
-requests>=2.31.0
+requests>=2.32.3   # 2.32.3 起才會套用自訂的憑證檢查設定
 beautifulsoup4>=4.12.0

@@ -3,7 +3,7 @@
     "dashboard_url": "通知信中的觀測站網址",
     "detect_days_options / detect_days_default": "法規總覽「近期偵測」可選的天數與預設天數",
     "email_max_changed_laws / email_max_articles_per_law": "通知信最多詳列幾部異動法規、每部最多列幾條條文",
-    "health_stale_days": "資料來源超過幾天沒成功就亮紅燈（news 新聞、drafts 預告草案、law_xml 法規資料庫、attachments 附表檢查）",
+    "health_stale_days": "資料來源超過幾天沒成功就亮紅燈（news 新聞、drafts 預告草案、law_xml 法規資料庫、attachments 附表檢查、inspection 稽查統計）",
     "osh_keywords": "法規與新聞的職安關鍵字（名稱或標題含任一個才收錄）",
     "exclude_status_keywords": "法規類別含這些字就排除（例如廢止）",
     "osh_core_law_categories / osh_edge_law_categories": "法規收錄範圍：核心目整目收錄；周邊目需名稱含關鍵字",
@@ -13,7 +13,10 @@
     "news_archive_days": "動態存檔保留天數",
     "new_law_notify_days": "快取中沒有的法規，最新異動日期在幾天內才當作新增法規寄通知",
     "law_xml_urls": "全國法規資料庫 XML 下載網址與存檔名稱",
-    "draft_keywords / draft_source": "預告草案查詢關鍵字與平臺介面設定"
+    "draft_keywords / draft_source": "預告草案查詢關鍵字與平臺介面設定",
+    "inspection_stats": "稽查重點統計：資料來源（職安署處分資料）、統計年度（auto＝前一年）、多久重新下載、列出幾部法規／幾條條文／幾則常見缺失、視為處罰依據的法規、處分書法規簡稱對照",
+    "update_schedule": "頁尾顯示的更新頻率文字（實際排程在 GitHub workflow 與本機工作排程器設定）",
+    "tls_mode": "連線憑證檢查：relaxed（預設，只放寬政府網站常見的嚴格檢查問題）、strict（完整檢查）、off（不檢查，只在網站憑證壞掉時暫時使用）"
   },
   "dashboard_url": "https://upyoung-jefflein.github.io/osh-dashboard-/",
   "detect_days_options": [
@@ -29,7 +32,8 @@
     "news": 3,
     "drafts": 7,
     "law_xml": 4,
-    "attachments": 8
+    "attachments": 8,
+    "inspection": 45
   },
   "osh_keywords": [
     "職業安全衛生",
@@ -414,5 +418,29 @@
     "page_size": 50,
     "max_pages": 4,
     "notify_recent_days": 14
+  },
+  "tls_mode": "relaxed",
+  "update_schedule": "每日 09:00 自動更新",
+  "inspection_stats": {
+    "csv_url": "https://apiservice.mol.gov.tw/OdService/download/A17000000J-030466-h0a",
+    "dataset_url": "https://data.gov.tw/dataset/155978",
+    "source_name": "職安署「事業單位違反職業安全衛生法令資料」",
+    "year": "auto",
+    "refresh_days": 30,
+    "top_laws": 10,
+    "top_articles": 6,
+    "top_violations": 3,
+    "violation_max_chars": 70,
+    "violation_min_cases": 2,
+    "basis_laws": [
+      "職業安全衛生法"
+    ],
+    "law_aliases": {
+      "職安法": "職業安全衛生法",
+      "設施規則": "職業安全衛生設施規則",
+      "營造標準": "營造安全衛生設施標準",
+      "職業安全設施規則": "職業安全衛生設施規則",
+      "營造安全衛生標準": "營造安全衛生設施標準"
+    }
   }
 }
